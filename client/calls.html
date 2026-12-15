@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" data-x="{{x}}" data-github="{{github}}" data-ca="{{ca}}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Price calls · WRIT</title>
+<meta name="description" content="Say where BTC and ETH stand at the weekly close. Every call is a dated record on WRIT, and the closest one wins the week.">
+<meta property="og:title" content="Price calls on WRIT"><meta property="og:description" content="Say where BTC stands at the weekly close. Every call is dated by a block, the closest one wins, and the bad ones stay up."><meta property="og:image" content="{{url}}/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{{url}}/og.png">
+<meta name="theme-color" content="#030604"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<main id="main" class="app wrap">
+  <div class="pagehead"><div><div class="crumb"><a href="/apps">Apps</a> / price calls</div><h1>Call the week</h1><p>Where will it stand at the weekly close, Sunday at midnight UTC? Calls are open until Friday, the closest one wins, and every bad call stays up for everyone to see.</p></div><span class="light" id="light"></span></div>
+  <div class="row apart" style="margin-bottom:20px"><div class="seg" role="group" id="coins"></div><div class="row" style="gap:8px"><button class="btn small" type="button" id="prev">Week before</button><span class="mono dim" id="week" style="font-size:13px;min-width:86px;text-align:center"></span><button class="btn small" type="button" id="next">Week after</button></div></div>
+  <div class="side">
+    <div>
+      <div class="panel"><div class="hd"><span id="what">where everybody stands</span><b id="feed"></b></div><div class="bd"><div id="field"></div></div></div>
+      <div class="panel"><div class="hd"><span id="tablehead">calls</span><b id="many"></b></div><div class="list" id="list"><div class="empty"><i class="spin1"></i>Proving the calls</div></div></div>
+    </div>
+    <aside>
+      <div class="panel" id="lastbox" hidden><div class="hd"><span>last week</span><b id="lastprice"></b></div><div class="list" id="last"></div></div>
+      <div class="panel"><div class="hd"><span id="clockhead">calls close in</span></div><div class="bd"><div class="clock" id="clock"></div></div></div>
+      <div class="panel" id="formbox"><div class="hd"><span>your call</span><b>0.25 tWRIT</b></div><div class="bd"><form id="f" novalidate><label for="p"><span id="lab">BTC</span> at the weekly close, in dollars</label><input id="p" inputmode="decimal" autocomplete="off" placeholder="a price"><p class="help">You can call again until Friday. Your last call counts, the earlier ones stay readable.</p><p class="err"></p><button class="btn main" type="submit" style="width:100%;margin-top:14px">Put it in WRIT</button></form><div class="pursel" id="purse"></div></div></div>
+      <div class="panel"><div class="hd"><span>all of its rules</span></div><div class="bd" style="color:var(--fog);line-height:1.65;font-size:15px"><p>A week is a topic, and a call is a record such as <code>BTC 48000</code>. Only calls in a block stamped before Friday, 00:00 UTC, count, one for each address and coin. The week closes on Sunday at 24:00 UTC.</p><p style="margin-top:12px" id="feedtext"></p><p style="margin-top:12px">The same records and the same rules give everyone the same winner.</p></div></div>
+    </aside>
+  </div>
+</main>
+<script type="module" src="/calls.js"></script>
+</body></html>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en" data-x="{{x}}" data-github="{{github}}" data-ca="{{ca}}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Whitepaper · WRIT</title>
+<meta name="description" content="WRIT is a proof-of-work chain for public records. Claims cost a little to write, gain weight from coins put behind them, and can be proven from any device.">
+<meta property="og:title" content="WRIT whitepaper"><meta property="og:description" content="A public record kept by proof of work: the rules, the formats and the reasons."><meta property="og:image" content="{{url}}/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{{url}}/og.png">
+<meta name="theme-color" content="#030604"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<main id="main" class="app wrap">
+  <div class="pagehead"><div><h1>A public record kept by proof of work</h1><p>The WRIT whitepaper, December 2026. It describes the network <code class="mono">writ-testnet-1</code> as its nodes run it today.</p></div></div>
+  <div class="doc">
+    <nav class="toc" aria-label="Sections"><div class="cap">Contents</div><a href="#abstract">Abstract</a><a href="#why">Why a chain</a><a href="#blocks">Blocks</a><a href="#difficulty">Difficulty and time</a><a href="#coins">Coins</a><a href="#transactions">Transactions</a><a href="#records">Records and weight</a><a href="#keys">Keys</a><a href="#proofs">Proofs</a><a href="#peers">Nodes and peers</a><a href="#apps">Apps without a server</a><a href="#limits">Limits</a><a href="#origin">Origin</a><a href="#constants">Constants</a></nav>
+    <div class="prose">
+
+<section id="abstract"><h2>Abstract</h2>
+<p>WRIT is a proof-of-work chain that stores what people say. A <b>record</b> is a short text under a topic, with a 32-byte hash and an author. An <b>attestation</b> puts coins behind a record, and the coins it pays are its weight. Once an hour the chain closes a ranking of the heaviest records in every topic. Writing costs a fee, reading is free, and no account, server or administrator stands between the two.</p>
+<p>Three things make it usable beyond its own nodes. Signatures are hash-based by default, so the same function that secures the blocks secures the authors. Every block header commits to all blocks before it, so a phone that holds one recent header can verify a record from any block with a proof of less than two kilobytes. And the rules are small enough to run in a web page, which is how this site checks what it shows you.</p>
+</section>
+
+<section id="why"><h2>Why a chain</h2>
+<p>People make claims all day: a forecast, a review, a promise, a first draft, a vote. Most of them live on a service that can edit them, reorder them or lose them, and whose ranking nobody outside can check. Three questions then have no good answer. Who said it, and when exactly? How much did those who agreed stand behind it? And is this really what was said?</p>
+<p>A chain answers all three, with no one in charge of the answers. The date comes from work that nobody can redo cheaply. The weight comes from coins that are spent. The text is fixed by a hash that covers it. What the chain leaves open is whether a claim is true. That stays with the reader, who now has something solid to judge.</p>
+</section>
+
+<section id="blocks"><h2>Blocks</h2>
+<p>A block is a header of 116 bytes and a list of transactions, the first of which pays the miner. The id of a block is the double SHA-256 of its header, read as one big number, and it has to be at or below the target the header names. Integers are little-endian, counts take seven bits a byte in their shortest form, and a structure with a byte too many is refused.</p>
+<table class="spec wide"><thead><tr><th>Bytes</th><th>Field</th><th>Meaning</th></tr></thead><tbody>
+<tr><th>0 to 3</th><td>version</td><td>1</td></tr>
+<tr><th>4 to 35</th><td>previous</td><td>id of the block before</td></tr>
+<tr><th>36 to 67</th><td>body root</td><td>commits to the transactions and to their signatures</td></tr>
+<tr><th>68 to 99</th><td>history root</td><td>commits to the ids of all earlier blocks</td></tr>
+<tr><th>100 to 103</th><td>time</td><td>seconds since 1970</td></tr>
+<tr><th>104 to 107</th><td>bits</td><td>the target in four bytes</td></tr>
+<tr><th>108 to 115</th><td>nonce</td><td>what the miner varies</td></tr>
+</tbody></table>
+<p>The body root joins two Merkle trees, one over the transaction ids and one over ids that cover the signatures too. A light client follows the first. A full node checks both, so a block's hash fixes every byte of it. Trees follow the shape of RFC 9162: leaves and pairs are hashed under different first bytes, and an odd entry is never doubled, so two different lists cannot share a root.</p>
+<p>A block holds up to 2 MiB and 2,000 transactions. Among valid chains, nodes follow the one with the most total work, counted as 2<sup>256</sup> / (target + 1) per block. If two chains carry the same work, a node stays with the one it saw first.</p>
+</section>
+
+<section id="difficulty"><h2>Difficulty and time</h2>
+<p>Blocks aim at 30 seconds. The target is set anew for every block from the 45 before it, with a linearly weighted average in which the newest solve time counts 45 times as much as the oldest:</p>
+<div class="eq">next = mean(target<sub>1…45</sub>) × Σ i · t<sub>i</sub> / (T · 45 · 46 / 2)<br>t<sub>i</sub> = the time block i took, at least 1 and at most 12 · T, with T = 30 s</div>
+<p>Solve times are measured from the latest stamp seen so far. A block stamped in the past therefore counts as one second and cannot make the next one look slow. In the first 45 blocks the window is filled up with blocks that took exactly 30 seconds at the starting target.</p>
+<p>A block's time must be later than the median of the eleven before it, and nodes hold back a block stamped more than two minutes ahead of their clock. A record's date is therefore good to within a few minutes.</p>
+</section>
+
+<section id="coins"><h2>Coins</h2>
+<p>All coins are mined. Block 0 pays nobody. Every block after it pays its miner 12.5 coins plus the fees inside it, and the payment halves every 4,204,800 blocks, which is four years at 30 seconds a block. A reward can be spent 100 blocks later.</p>
+<table class="spec wide"><thead><tr><th>Years</th><th>Per block</th><th>Issued by the end</th><th>Share</th></tr></thead><tbody>
+<tr><th>0 to 4</th><td>12.5</td><td>52,559,987.5</td><td>50 %</td></tr>
+<tr><th>4 to 8</th><td>6.25</td><td>78,839,987.5</td><td>75 %</td></tr>
+<tr><th>8 to 12</th><td>3.125</td><td>91,979,987.5</td><td>87.5 %</td></tr>
+<tr><th>12 to 16</th><td>1.5625</td><td>98,549,987.5</td><td>93.75 %</td></tr>
+<tr><th>in the end</th><td>0</td><td>105,119,987.04</td><td>100 %</td></tr>
+</tbody></table>
+<p>One coin is 100,000,000 units. Nothing burns coins and nothing creates them outside the schedule, so the number of coins in existence follows from the height alone.</p>
+</section>
+
+<section id="transactions"><h2>Transactions</h2>
+<p>A transaction spends coins, makes coins, pays a fee and may carry one record or one attestation. Its body holds:</p>
+<pre class="plain">version · kind
+inputs      each names a coin by transaction id and index
+spenders    the addresses those coins belong to, the first one is the author
+outputs     each a value and an address
+fee         inputs = outputs + fee, exactly
+lock        the first height it is valid at
+payload     nothing, a record, or an attestation</pre>
+<p>Spenders and fee are part of what is signed. Whoever holds the body alone knows who wrote a record and what it weighs, without looking up a single coin, and a wallet that signs a wrong fee notices it.</p>
+<p>The id is a tagged hash of the body and the network's id. Signatures stay outside of it, so nobody can change the id of a transaction that waits, and a transaction of one network means nothing on another. Each spender signs once, however many of its coins are used:</p>
+<div class="eq">id = H("writ/tx", network, body)<br>digest = H("writ/sign/v1", id)<br>H(tag, x) = SHA-256(SHA-256(tag) ‖ SHA-256(tag) ‖ x)</div>
+<p>Every transaction pays at least 0.0001 coins and at least one unit a byte. Outputs below 0.0001 are refused, so the set of coins every node has to remember cannot be filled with dust for free. A transaction may spend a coin, or attest to a record, that is itself still waiting for its block.</p>
+</section>
+
+<section id="records"><h2>Records and weight</h2>
+<p>A <b>record</b> names a topic of up to 128 bytes, a text of up to 512 bytes, a 32-byte hash and the last epoch in which it takes attestations. It costs 0.25 coins. A topic exists from its first record on, belongs to nobody and cannot be closed.</p>
+<p>An <b>attestation</b> names a record, a signed score, a confidence from 0 to 100, and pays at least 0.05 coins. <b>Its weight is its fee.</b> Score and confidence say what the author thinks. The chain stores them and ranks by neither, because words are free and the fee is not.</p>
+<p>An <b>epoch</b> is 120 blocks, about an hour. For a record r in epoch e:</p>
+<div class="eq">w(r, e) = Σ fee(a) over all attestations a to r mined in epoch e</div>
+<p>Each topic keeps its 25 heaviest records of each epoch as part of the chain's state, the older record first when two weigh the same. The last block of an epoch closes its rankings for good. They are consensus data: two nodes on the same block hold the same lists, down to a fingerprint they can compare.</p>
+<p>When the chain switches to a heavier branch, every block that is taken off restores exactly what it replaced: coins, records, weights, rankings and key moves. The tests take blocks off again one by one and compare the entire state, entry by entry, with what it was before.</p>
+</section>
+
+<section id="keys"><h2>Keys</h2>
+<p>Two kinds of key can own an address. The default is SLH-DSA-SHA2-128s of FIPS 205: a public key of 32 bytes, a signature of 7,856 bytes, and no assumption beyond SHA-256. The other is ECDSA on secp256k1 with low-S signatures, for software that speaks nothing else. Both have been valid since block 0. An address is the RIPEMD-160 of the SHA-256 of the kind of key and the key, so a key of one kind can never pass as one of the other.</p>
+<p>Elliptic curves fall to a large quantum computer. Hash functions do not: the best known attack only halves the exponent of a search, and the parameters already allow for that. A chain of records has a special reason to care. A payment is over in a minute, but a signature under a statement should still mean something in thirty years.</p>
+<p>An address can move to a new hash-based key without moving its coins. Its owner writes one record to the topic <code>writ.key</code>, whose hash is a commitment to the new key. From then on only a signature by that key spends from the address. The key itself stays unseen until its first signature. A move binds the address that signed it, and a later move needs the key then in force.</p>
+<p>A signature of 7,856 bytes is large, so the format is built around using few of them. One signature covers all coins of an address in a transaction. A block has room for about 250 transactions signed this way, or 2,000 classic ones. Signing takes about half a second in a browser, with a WebAssembly signer whose output is checked by a second implementation before it leaves the device.</p>
+</section>
+
+<section id="proofs"><h2>Proofs</h2>
+<p>A light client keeps headers and nothing else. It checks each one as a node does: the link, the target, the work, the time, and the history root. For a transaction it then asks any node for a proof, which holds the body, the header of its block, and two paths of hashes.</p>
+<ol class="pathfig"><li><b>The record</b>its body hashes to its id</li><li><b>Transaction tree</b>up to 11 hashes</li><li><b>Header of its block</b>body root</li><li><b>History tree</b>20 hashes for a million blocks</li><li><b>Newest header</b>checked by you</li></ol>
+<p>The history root is what makes old records cheap to prove. It is the root of a Merkle tree over the ids of all earlier blocks, and the rules force every header to carry it. One recent header thus vouches for the entire past. A proof for a record a million blocks deep takes less than two kilobytes, and the client does not need to hold the old header.</p>
+<p>A client that returns after a long time uses the same root to catch up. It checks the newest 5,760 headers in full and asks for one path, from the block it knew to the newest header. If that path holds, the new chain grew out of the one it trusted.</p>
+<p>A proof shows that a record exists, who wrote it, when, and at what fee. It cannot show that a node told you about every record there is. A client that needs completeness asks more than one node, or runs one.</p>
+</section>
+
+<section id="peers"><h2>Nodes and peers</h2>
+<p>Nodes talk over WebSockets on the port that also serves the site and the API, so a node can live behind any web host. Each message starts with four bytes that name the network. A node first collects headers, which cost little to check and carry all the work, then loads the blocks of the heaviest chain from all its peers at once. New blocks travel as a header and new transactions as an id, and whoever lacks the rest asks for it.</p>
+<p>A peer that sends something against the rules is cut off and kept out for an hour. One that only repeats a damaged copy of a good block does not harm that block, because a node first compares the body with the header.</p>
+<p>Blocks are stored in one append-only log. After a crash the node reads it back, drops a half-written end, and stands where it stood.</p>
+</section>
+
+<section id="apps"><h2>Apps without a server</h2>
+<p>An app on WRIT is a topic and a rule for reading it. The rule runs in the reader's browser over proven records, so nobody operates the app and anybody can write a second one over the same data. Four come with the code:</p>
+<ul><li>a <a href="/guestbook">guestbook</a> with replies, in which weight is applause;</li><li>a weekly <a href="/calls">price call</a> that closes by block time and settles on a price feed made of records;</li><li><a href="/anchor">proofs for files and folders</a>, where one hash stands for any number of files and each file can be proven on its own;</li><li><a href="/pages">pages</a> under a name, where the oldest record owns the name and the newest one by its owner is the page.</li></ul>
+<p>Files behind a hash are kept by nodes that choose to, up to 128 KB each, and only if a record names them. They are no part of the chain. A reader checks them against the hash.</p>
+</section>
+
+<section id="limits"><h2>Limits</h2>
+<p><b>Work is the protection, and a young network has little of it.</b> Anyone with more hash power than the rest can replace recent blocks. Every page shows how many blocks stand on a record. More blocks mean more work to undo, and on a small network it takes more of them to mean the same.</p>
+<p><b>Weight measures coins.</b> Somebody with many coins can lift a record. Splitting them over many addresses gains nothing, and the list of attestations shows who it was.</p>
+<p><b>A miner's own attestations cost it less.</b> If a miner puts its attestation into its own block, the fee comes back with the reward, 100 blocks later. The same coins can do this about once an hour at most, and the miner of each block is on the record.</p>
+<p><b>What waits is visible.</b> Somebody could copy a text out of the waiting list and get mined first. Whoever needs to be first writes the hash, waits for the block, and shows the text afterwards. The <a href="/board">board</a> has a switch for it.</p>
+<p><b>It is public and it stays.</b> Addresses, texts and amounts can be read by everyone. A node may stop serving a record, and the others still have it. Private things belong on it as hashes only.</p>
+<p><b>Moving a key has a deadline.</b> A key record protects an address if it is mined before someone can forge the old signature. Addresses that start with a hash-based key have no such deadline.</p>
+<p><b>The code is new.</b> It is open, it has tests for every rule on this page, and no outside review has taken place yet. One is planned before the rules hold real value.</p>
+</section>
+
+<section id="origin"><h2>Origin</h2>
+<p>The idea of a small SHA-256d chain whose application is proposals and attestations, weighed by what they pay and ranked per topic and epoch, comes from <a href="https://computesubstrate.org" rel="noopener" target="_blank">Compute Substrate</a> (CSD). Credit for it belongs there. WRIT is a separate network with its own rules and code, written from scratch. The two projects are not connected, share no coins, keys or code, and nothing here speaks for them.</p>
+<p>What WRIT does in another way, compared with CSD 1.3.0:</p>
+<table class="spec wide"><thead><tr><th></th><th>CSD 1.3.0</th><th>WRIT</th></tr></thead><tbody>
+<tr><th>Signatures</th><td>secp256k1, hash-based ones specified for later</td><td>hash-based since block 0 and by default, secp256k1 as an option</td></tr>
+<tr><th>One signature covers</th><td>one input</td><td>all coins of an address</td></tr>
+<tr><th>Blocks</th><td>120 seconds, 50 coins</td><td>30 seconds, 12.5 coins: the same coins an hour</td></tr>
+<tr><th>Epoch</th><td>30 blocks, an hour</td><td>120 blocks, an hour</td></tr>
+<tr><th>The header commits to</th><td>transactions</td><td>transactions, signatures, and all earlier blocks</td></tr>
+<tr><th>Proving an old record</th><td>with the header of its block</td><td>with any newer header</td></tr>
+<tr><th>Author and fee</th><td>follow from the coins spent</td><td>stand in the signed body</td></tr>
+<tr><th>Equal weight</th><td>the lower id ranks first</td><td>the older record ranks first</td></tr>
+<tr><th>Score</th><td>zero or more</td><td>positive or negative</td></tr>
+<tr><th>Addresses</th><td>hex digits</td><td>bech32m with a checksum</td></tr>
+<tr><th>Peers</th><td>libp2p on a port of its own</td><td>WebSockets on the port of the site</td></tr>
+</tbody></table>
+<p>Maximum supply, halving in years, limits on topics, texts and blocks, the fees for records and attestations, and the 25 places of a ranking are the same. They are good choices, and keeping them makes the two easy to compare.</p>
+</section>
+
+<section id="constants"><h2>Constants</h2>
+<table class="spec"><tbody>
+<tr><th>Network</th><td><code>writ-testnet-1</code>, whose SHA-256 goes into every id. Its first four bytes start every peer message</td></tr>
+<tr><th>Block 0</th><td><code class="brk">00000040c1c25cf78a11541d116a06fd9f5e2056cac08f9dfdfa60b60805e926</code>, stamped with Bitcoin block 980,185 so it cannot have been made earlier</td></tr>
+<tr><th>Easiest target</th><td><code>1f00ffff</code>, start at <code>1e00ffff</code></td></tr>
+<tr><th>Tags</th><td><code>writ/tx</code>, <code>writ/full-tx</code>, <code>writ/body</code>, <code>writ/sign/v1</code>, <code>writ/key/v1</code>, and the FIPS 205 context <code>writ/tx/v1</code></td></tr>
+<tr><th>Wallet</th><td>BIP-39 words, then HKDF-SHA-256 with the salt <code>writ/wallet/v1</code></td></tr>
+<tr><th>Addresses</th><td>bech32m, prefix <code>writ</code>, 20 bytes</td></tr>
+<tr><th>Topics</th><td><code>[a-z0-9][a-z0-9._:/-]*</code></td></tr>
+<tr><th>Limits</th><td>512 inputs, 512 outputs, 100,000 bytes a transaction, 64 bytes of text from the miner</td></tr>
+</tbody></table>
+<p>The same numbers come from any node at <a href="/v1/rules">/v1/rules</a>. How to use all of this is in the <a href="/docs">documentation</a>.</p>
+</section>
+
+    </div>
+  </div>
+</main>
+<script type="module" src="/docs.js"></script>
+</body></html>

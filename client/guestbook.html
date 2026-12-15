@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" data-x="{{x}}" data-github="{{github}}" data-ca="{{ca}}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guestbook · WRIT</title>
+<meta name="description" content="A guestbook without a server. Every line is a record on WRIT, and your browser proves each one before it shows it.">
+<meta property="og:title" content="A guestbook without a server"><meta property="og:description" content="Every line is a record on WRIT, and your browser proves each one before it shows it."><meta property="og:image" content="{{url}}/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{{url}}/og.png">
+<meta name="theme-color" content="#030604"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<main id="main" class="app wrap">
+  <div class="pagehead"><div><div class="crumb"><a href="/apps">Apps</a> / guestbook</div><h1>Guestbook</h1><p>There is no database behind this page. Every line is a record, and your browser has proven it before you see it.</p></div><span class="light" id="light"></span></div>
+  <div class="side">
+    <div class="panel"><div class="hd"><span>entries</span><b id="many"></b></div><div id="book"><div class="empty"><i class="spin1"></i>Proving the entries</div></div><div id="older"></div></div>
+    <aside>
+      <div class="panel"><div class="hd"><span id="mode">sign the book</span><b>0.25 tWRIT</b></div><div class="bd"><form id="f" novalidate><textarea id="t" rows="4" aria-label="Your entry" placeholder="Where did you come from, and what did you find?"></textarea><p class="help"><span id="left">512</span> bytes left <button type="button" class="link" id="cancel" hidden style="background:none;border-width:0 0 1px;cursor:pointer;margin-left:12px">not a reply</button></p><p class="err"></p><button class="btn main" type="submit" style="width:100%;margin-top:14px">Sign</button></form><div class="pursel" id="purse"></div></div></div>
+      <div class="panel"><div class="hd"><span>all of its rules</span></div><div class="bd" style="color:var(--fog);line-height:1.65;font-size:15px"><p>Every record in the topic <a class="link" href="/topic/guestbook">guestbook</a> is an entry. Coins behind it are applause. An entry that starts with <code>&gt;</code> and eight characters of an id answers that entry.</p><p style="margin-top:12px">Anybody can put the same book on their own site with ten lines of code. <a class="link" href="/apps#build">See how</a></p></div></div>
+    </aside>
+  </div>
+</main>
+<script type="module" src="/guestbook.js"></script>
+</body></html>

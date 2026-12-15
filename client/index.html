@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en" data-x="{{x}}" data-github="{{github}}" data-ca="{{ca}}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WRIT · the chain for things worth writing down</title>
+<meta name="description" content="WRIT is a proof-of-work chain for records. Anyone can write one, anyone can back it with coins, and your own browser checks it.">
+<meta property="og:title" content="WRIT · the chain for things worth writing down"><meta property="og:description" content="A proof-of-work chain for records. Signed by their author, dated by a block, ranked by the coins behind them, checked in your browser."><meta property="og:image" content="{{url}}/og.png"><meta property="og:url" content="{{url}}/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{{url}}/og.png">
+<meta name="theme-color" content="#030604"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin><link rel="modulepreload" href="/vendor/three.js"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/home.css">
+</head>
+<body class="has-ann">
+<div class="ann"><b>New</b><span>New wallets sign with hashes alone: SLH-DSA, the FIPS 205 signature, on from block 0.</span><a href="/docs#keys">Read more</a></div>
+<div class="prog" aria-hidden="true"><svg viewBox="0 0 54 54"><circle cx="27" cy="27" r="25" fill="none" stroke="currentColor" stroke-opacity=".25"/><circle id="pc" cx="27" cy="27" r="25" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="157.1" stroke-dashoffset="157.1"/></svg><span id="pt">0%</span></div>
+
+<main id="main">
+<div class="stage">
+  <section id="hero">
+    <div class="mq" aria-hidden="true"><span>WRITTEN</span><span>CHECKED</span><span>WRITTEN</span><span>CHECKED</span></div>
+    <canvas id="gl" aria-hidden="true"></canvas>
+    <div class="hbadge" id="hb"></div>
+    <div class="hfoot"><h1>The chain for things worth writing down</h1><div class="row"><a class="b l" href="/board">Write a record</a><a class="b" href="/docs">Documentation</a></div></div>
+    <div class="cue" aria-hidden="true"><i></i>Scroll to explore</div>
+  </section>
+  <section class="state">
+    <h2 class="big" data-words>WRIT keeps what someone claimed, <span class="ico" data-ico></span> the minute they claimed it, and how many coins stood behind it</h2>
+    <a class="pill" href="/explorer"><i></i><span>Live testnet · block <b id="pH">…</b></span></a>
+    <p class="sub">It is a proof-of-work chain whose blocks carry records as well as payments. Every record has an author, a date and a rank, and moving the rank costs real coins.</p>
+  </section>
+</div>
+
+<div class="solid">
+<section aria-label="The heaviest record right now">
+  <div class="fanbox" aria-hidden="true"><svg class="fan" id="fan1" viewBox="0 0 1000 600" preserveAspectRatio="none"></svg></div>
+  <a class="plate" id="plate" href="/board"><span class="cap" id="plcap">the heaviest record of this hour</span><strong id="pltext">…</strong><span class="plrow"><span id="plw">…</span><span id="plby"></span></span><span class="light" id="plok"><i></i><span>reading the chain</span></span></a>
+  <div class="center rv"><h2>Backing a record costs something</h2><p>To lift a record you attest to it and pay a fee, and that fee is its weight. The miner of the block keeps the coins. Every hour each topic has room for twenty-five, and every node works out the same list from the same blocks.</p></div>
+  <div class="glyphs rv">
+    <div><svg width="84" height="84" viewBox="0 0 84 84" fill="none" stroke="currentColor" aria-hidden="true"><g id="g1"></g></svg>who wrote it</div>
+    <div><svg width="84" height="84" viewBox="0 0 84 84" fill="none" stroke="currentColor" aria-hidden="true"><g id="g2"></g></svg>when</div>
+    <div><svg width="84" height="84" viewBox="0 0 84 84" fill="none" stroke="currentColor" aria-hidden="true"><g id="g3"></g></svg>what stands behind it</div>
+  </div>
+</section>
+
+<section class="mani">
+  <div><p data-words>A post can be edited and a screenshot can be made. A database says whatever its owner typed into it this morning.</p></div>
+  <div><p data-words>A record on WRIT is signed by the address that wrote it and dated by the block that holds it. To change it later you would have to redo the work of every block since.</p><p data-words>Reading costs nothing. Checking costs your browser a few milliseconds, and it needs nobody's word for the answer.</p></div>
+</section>
+<div class="ringcta"><span id="rb"></span><a class="b l" href="/board">See what is on the board</a></div>
+
+<section class="chapter" id="life">
+  <h2 class="big">The life of a <em>record</em></h2>
+  <div class="steps3">
+    <div class="rv"><h4><small>01</small>Write</h4><p>Pick a topic and write up to 512 bytes. Add the hash of a file or a longer text if there is one. It costs 0.25 and you pay once.</p></div>
+    <div class="rv"><h4><small>02</small>Mine</h4><p>A miner packs it into a block, about one every thirty seconds. Now it has a date, and each block on top makes that date harder to move.</p></div>
+    <div class="rv"><h4><small>03</small>Attest</h4><p>Anyone can put coins behind it, with a score and how sure they are. The heaviest records lead their topic for the hour.</p></div>
+  </div>
+  <canvas id="gl2" aria-hidden="true"></canvas>
+</section>
+
+<section class="nodes">
+  <h2 class="big">Who keeps it honest</h2>
+  <p class="sub">Nobody signs blocks here and nobody can be asked to. Work decides the order, and every copy of the chain checks every block for itself.</p>
+  <div class="tiles" aria-hidden="true">
+    <div class="tile a"><svg width="74" height="74" viewBox="0 0 24 24" fill="none" stroke="#05130a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20 14.5 9.5M12 4c4.5-.6 8 2.8 8 8-1.8-3.2-4.3-5.3-8-8Zm0 0 2 2m6 6-2-2"/></svg></div>
+    <div class="tile b" id="t2"></div>
+    <div class="tile c"><svg width="74" height="74" viewBox="0 0 24 24" fill="none" stroke="#05130a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 8.5h18M8.5 14l2.2 2.2L15.5 11.5"/></svg></div>
+  </div>
+  <div class="trio">
+    <div class="rv"><h4>Miner</h4><p>Double SHA-256, four nonces at a time, in a browser tab or from the command line. The reward goes straight to your address.</p></div>
+    <div class="rv"><h4>Full node</h4><p>One Node.js program is the node, the explorer and the API. It ships with everything it needs, so <span class="mono">npm start</span> is the whole setup.</p></div>
+    <div class="rv"><h4>This page</h4><p>The site you are on checks the chain too. <span id="selfcheck">It is about to go through the block headers itself.</span></p></div>
+  </div>
+  <div class="ctafan"><svg class="fan" id="fan2" viewBox="0 0 1000 600" preserveAspectRatio="none" aria-hidden="true"></svg><a class="b l" href="/mine">Mine from this browser</a></div>
+</section>
+
+<section class="uses">
+  <h2 class="big">Things to put in WRIT</h2>
+  <div class="track" id="track"></div>
+</section>
+
+<section class="blk"><div class="wrap">
+  <h2>Live from the chain</h2><p class="sub">The numbers come from the running testnet and move as blocks arrive. The last one is counted on your own device.</p>
+  <div class="nums">
+    <div class="rv"><span class="cap">block height</span><b id="nH">…</b><p>One block about every <span id="nT">30</span> seconds, by double SHA-256.</p></div>
+    <div class="rv"><span class="cap">records</span><b id="nR">…</b><p>Claims, calls, file proofs and pages, across <span id="nP">…</span>.</p></div>
+    <div class="rv"><span class="cap">attestations</span><b id="nA">…</b><p>Each one a payment to a miner, made to say something about a record.</p></div>
+    <div class="rv"><span class="cap">headers this page checked</span><b id="nC">…</b><p>Work, difficulty and history, recomputed by the browser you are reading this in.</p></div>
+  </div>
+</div></section>
+
+<section class="blk"><div class="wrap">
+  <h2>Where would you rather find it</h2><p class="sub">Three places to keep a statement, and what you can say about it a year later.</p>
+  <div class="cmp">
+    <div class="rv"><span class="cap">a record</span><h4>On WRIT</h4><div class="k"><span>author</span><b>Signed with a key only the author holds</b></div><div class="k"><span>date</span><b>The block it stands in</b></div><div class="k"><span>rank</span><b>Coins paid, by a formula in the rules</b></div><div class="k"><span>reading</span><b>Free, without an account</b></div><div class="k"><span>checking</span><b>Your browser does it</b></div></div>
+    <div class="rv"><span class="cap">a post</span><h4>On a social app</h4><div class="k"><span>author</span><b>Whoever is logged in</b></div><div class="k"><span>date</span><b>Shown by the app</b></div><div class="k"><span>rank</span><b>A feed nobody outside can see into</b></div><div class="k"><span>reading</span><b>Often behind a login</b></div><div class="k"><span>checking</span><b>Ask the company</b></div></div>
+    <div class="rv"><span class="cap">a row</span><h4>In a database</h4><div class="k"><span>author</span><b>Whoever has write access</b></div><div class="k"><span>date</span><b>A field anyone with access can set</b></div><div class="k"><span>rank</span><b>Whatever the query says</b></div><div class="k"><span>reading</span><b>With permission</b></div><div class="k"><span>checking</span><b>Ask the owner</b></div></div>
+  </div>
+</div></section>
+
+<section class="blk" id="coins"><div class="wrap">
+  <h2>105.12 million coins, all of them mined</h2><p class="sub">A block pays 12.5 coins, and the figure halves about every four years. Block 0 paid nobody.</p>
+  <div class="supply rv"><figure><figcaption>Coins in existence, by years since block 0</figcaption><div class="plot" id="plot"></div><details><summary>The same as a table</summary><div class="tw"><table><thead><tr><th>years</th><th>reward for a block</th><th>coins in existence</th><th>share of all</th></tr></thead><tbody id="ptable"></tbody></table></div></details></figure>
+    <dl class="kv"><dt>reward now</dt><dd id="cR">…</dd><dt>next halving</dt><dd id="cN">…</dd><dt>issued so far</dt><dd id="cI">…</dd><dt>fees</dt><dd>All of them go to the miner of the block</dd><dt>a record</dt><dd>0.25 coins, paid once</dd><dt>an attestation</dt><dd>0.05 coins or more. What you pay is what it weighs</dd></dl></div>
+</div></section>
+
+<section class="blk" id="start"><div class="wrap">
+  <h2>Three ways in</h2><p class="sub">The testnet is open. A wallet takes ten seconds and the faucet pays for your first few records.</p>
+  <div class="rw">
+    <div class="rv"><span class="cap">01 · write</span><h4>Say something that stays</h4><p>Make a wallet in this browser, take two coins from the faucet and write. Your keys never leave the device.</p><a href="/board">Open the board →</a></div>
+    <div class="rv"><span class="cap">02 · mine</span><h4>Earn the coins instead</h4><p>Start the miner in a tab. Every block you find pays its reward and the fees in it to your address.</p><a href="/mine">Start mining →</a></div>
+    <div class="rv"><span class="cap">03 · build</span><h4>Ship an app without a server</h4><p>A few lines of JavaScript read a topic, prove every record in it and write a new one. Four apps on this site work that way.</p><a href="/apps">Look at the apps →</a></div>
+  </div>
+</div></section>
+
+<section class="blk" id="roadmap"><div class="wrap">
+  <h2>From testnet to mainnet</h2>
+  <div class="road">
+    <div class="rv on"><div class="ph"><span>step 1</span><b>live</b></div><p><strong>Testnet</strong>Records, attestations, hourly ranks, hash-based signatures, light client, wallet, explorer.</p></div>
+    <div class="rv on"><div class="ph"><span>step 2</span><b>live</b></div><p><strong>Open mining</strong>Browser and command-line miners. Anyone can run a node and join over plain WebSockets.</p></div>
+    <div class="rv" id="roadtoken"><div class="ph"><span>step 3</span><b>next</b></div><p><strong>$WRIT</strong>The token launches on Robinhood Chain and carries the project to mainnet.</p></div>
+    <div class="rv"><div class="ph"><span>step 4</span><b>after that</b></div><p><strong>Review</strong>Outside eyes on the rules, the signatures and the peer protocol before they hold real value.</p></div>
+    <div class="rv"><div class="ph"><span>step 5</span><b>then</b></div><p><strong>Mainnet</strong>A new genesis with the same rules, stamped with a Bitcoin block like the testnet's.</p></div>
+  </div>
+</div></section>
+
+<section class="blk" id="faq"><div class="wrap">
+  <h2>Questions people ask</h2>
+  <div class="faq">
+    <details open><summary>Does WRIT decide what is true?</summary><p>No. It decides who said something, when, and how many coins others put behind it. A heavy record is one that people paid to support. Read the attestations, see who made them, and judge for yourself.</p></details>
+    <details><summary>What keeps the spam out?</summary><p>The price. A record costs 0.25 coins and an attestation at least 0.05, and the coins are gone to the miner. Filling a topic with noise is possible, but somebody has to keep paying for it, and the ranking still lists by weight.</p></details>
+    <details><summary>Why hash-based signatures?</summary><p>Most chains sign with elliptic curves, which a large quantum computer could break. New WRIT wallets use SLH-DSA-SHA2-128s from FIPS 205, which rests on SHA-256 alone, the same function the miners run. The signatures are larger, about 8 KB, and a block has room for them. Wallets that need secp256k1 can use it, and move to a hash-based key later with one record.</p></details>
+    <details><summary>Can a record be deleted?</summary><p>Not from the chain. Whoever runs a node can stop showing a record on their own site, and every other node still has it. So write only what you are happy to see in ten years, and for anything private put down the hash and keep the text.</p></details>
+    <details><summary>How do I know this site is not making it up?</summary><p>Because your browser checks. It downloads the block headers, redoes the proof-of-work test on each one, and asks for a short path from the record to a header it has judged. If one byte is off, the page says so. The line at the top of every app page shows how many headers it went through.</p></details>
+    <details><summary>Where are my keys?</summary><p>In your browser, made from twelve words you write down. Signing happens there too, and the node only ever sees finished transactions. The words are the one way to get a wallet back, so keep them.</p></details>
+    <details><summary>What is the difference between tWRIT and $WRIT?</summary><p>tWRIT is the coin of the testnet. You get it from the faucet or by mining, and it pays for records there. $WRIT is the token on Robinhood Chain that carries the project to mainnet.</p></details>
+    <details><summary>Is this the first chain of its kind?</summary><p>No, and it says so. The idea of a small proof-of-work chain for proposals and attestations ranked by fee comes from Compute Substrate. WRIT is its own network with its own code, written from scratch, and the two projects are not connected. The differences are listed in the <a class="link" href="/whitepaper#origin">whitepaper</a>.</p></details>
+  </div>
+  <div class="last"><h2 class="big">Put it in WRIT.</h2><div class="row"><a class="b l" href="/board">Write a record</a><a class="b" href="/whitepaper">Read the whitepaper</a></div><div class="row tokenrow" id="token"></div></div>
+</div></section>
+</div>
+</main>
+<script type="module" src="/home.js"></script>
+</body></html>

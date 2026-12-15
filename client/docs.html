@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en" data-x="{{x}}" data-github="{{github}}" data-ca="{{ca}}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Documentation · WRIT</title>
+<meta name="description" content="How to write, read, prove, mine and build on WRIT: records, keys, proofs, the JavaScript library, the HTTP API, the command line and running a node.">
+<meta property="og:title" content="WRIT documentation"><meta property="og:description" content="Records, keys, proofs, the JavaScript library, the HTTP API, the command line and running a node."><meta property="og:image" content="{{url}}/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{{url}}/og.png">
+<meta name="theme-color" content="#030604"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<main id="main" class="app wrap">
+  <div class="pagehead"><div><h1>Documentation</h1><p>Everything you need to write, read, prove, mine and build. The rules themselves, byte for byte, are in the <a class="link" href="/whitepaper">whitepaper</a>.</p></div></div>
+  <div class="doc">
+    <nav class="toc" aria-label="Sections"><div class="cap">On this page</div><a href="#start">Start</a><a href="#records">Records and weight</a><a href="#keys">Keys</a><a href="#proofs">Proofs</a><a href="#apps">The apps and their rules</a><a href="#sdk">Library</a><a href="#api">HTTP API</a><a href="#cli">Command line</a><a href="#mining">Mining</a><a href="#node">Run a node</a><a href="#numbers">The numbers</a></nav>
+    <div class="prose">
+
+<section id="start"><h2>Start</h2>
+<p>WRIT is a proof-of-work chain whose blocks hold records: short texts under a topic, each with a hash, an author and a date. Writing costs a little, reading is free, and everything you read can be checked on your own machine.</p>
+<h3>In the browser</h3>
+<ol><li>Open the <a class="link" href="/wallet">wallet</a> and make one. Twelve words, no account.</li><li>Take coins from the faucet, or <a class="link" href="/mine">mine</a> some in a tab.</li><li>Write on the <a class="link" href="/board">board</a>. The next block, about 30 seconds later, dates it.</li><li>Open your record and press “Check it here”. Your browser proves it against block headers it has checked itself.</li></ol>
+<h3>From a script</h3>
+<p>The library is plain JavaScript without dependencies to install. It runs in browsers and in Node.js 24 or newer.</p>
+<pre>import { connect } from '%NODE%/lib/sdk.js';
+
+const writ = await connect({ node: '%NODE%' });
+for (const r of await writ.read('guestbook')) {
+  console.log(r.text, 'by', r.by, 'in block', r.height);
+}</pre>
+<p>Browsers import it from any node as shown. In Node.js, import <code>./lib/sdk.js</code> from a copy of the code.</p>
+<h3>From a terminal</h3>
+<pre>%CLONE%
+node tools/writ.mjs new --save
+node tools/writ.mjs write reviews/espresso "Short, dark, no sugar." --node %NODE%
+node tools/writ.mjs read reviews/espresso --node %NODE%</pre>
+</section>
+
+<section id="records"><h2>Records and weight</h2>
+<p>There are two things you can put on the chain besides a payment.</p>
+<table class="spec wide"><thead><tr><th></th><th>Record</th><th>Attestation</th></tr></thead><tbody>
+<tr><th>What it is</th><td>something said under a topic</td><td>coins put behind a record</td></tr>
+<tr><th>It holds</th><td>topic, text, a 32-byte hash, and the last hour it takes attestations</td><td>the record's id, a score, a confidence from 0 to 100</td></tr>
+<tr><th>Costs at least</th><td>0.25 tWRIT</td><td>0.05 tWRIT</td></tr>
+<tr><th>Limits</th><td>topic 128 bytes, text 512 bytes, one line</td><td>score any whole number of 32 bits</td></tr>
+</tbody></table>
+<h3>Topics</h3>
+<p>A topic is a name such as <code>guestbook</code> or <code>calls/2026-w51</code>: lower-case letters, digits and <code>. _ : / -</code>, starting with a letter or a digit. Nobody registers one and nobody owns one. It exists from its first record on.</p>
+<h3>Weight is the fee</h3>
+<p>An attestation weighs exactly what it paid. Score and confidence are what you say, and the weight is what it cost you to say it. The chain never reads the score: a disagreement with 5 coins lifts a record as much as an agreement with 5 coins, because both tell the others to look at it. The page of a record shows how the weight splits.</p>
+<p>All fees go to the miner of the block. Nothing is paid back and nothing is locked.</p>
+<h3>The hour and the ranking</h3>
+<p>120 blocks are an epoch, about one hour. In every epoch each topic ranks its records by the weight they gathered in that epoch, and the 25 heaviest stay in the state of the chain. If two weigh the same, the older record comes first. When the last block of the epoch is mined, the ranking is final. Every node computes the same one, and a chain reorganisation puts back exactly what was there before.</p>
+<h3>What the hash is for</h3>
+<p>Every record carries a 32-byte hash. By default it is the SHA-256 of the text. It may as well stand for a file, a folder, or a text you keep to yourself and show later. Whoever gets the bytes can tell whether they are the ones you meant, and the block says since when.</p>
+<h3>Files</h3>
+<p>The chain holds hashes. A node may keep the bytes behind them, up to 128 KB each, and only when a record names the hash. Files are no part of the chain: keep your own copy of what matters to you.</p>
+</section>
+
+<section id="keys"><h2>Keys</h2>
+<p>New wallets sign with <b>SLH-DSA-SHA2-128s</b>, the hash-based signature of FIPS 205. Its security rests on SHA-256 alone, with no curve and no lattice in it, and no known quantum attack breaks it. It has been valid since block 0 and is the default everywhere.</p>
+<table class="spec wide"><thead><tr><th></th><th>Hash-based</th><th>Classic</th></tr></thead><tbody>
+<tr><th>Kind</th><td>SLH-DSA-SHA2-128s</td><td>secp256k1 ECDSA</td></tr>
+<tr><th>Public key</th><td>32 bytes</td><td>33 bytes</td></tr>
+<tr><th>Signature</th><td>7,856 bytes</td><td>64 bytes</td></tr>
+<tr><th>Signing in a browser</th><td>about half a second</td><td>a few milliseconds</td></tr>
+<tr><th>Rests on</th><td>SHA-256</td><td>the elliptic curve</td></tr>
+</tbody></table>
+<p>One signature covers all the coins an address spends in a transaction, so a payment out of forty coins is as small as one out of a single coin.</p>
+<h3>Moving an address to a new key</h3>
+<p>If you hold coins at a classic address, you can tie that address to a hash-based key. Write one record to the topic <code>writ.key</code> with the text <code>slh-dsa-sha2-128s</code> and the commitment of the new key as its hash. From the next block on, only the new key can spend from the address, and the address stays the same. The <a class="link" href="/wallet">wallet</a> does it in one click. It protects the address as long as the record is mined before anybody can forge the old signature, so do it early.</p>
+<h3>Where the keys come from</h3>
+<p>Twelve BIP-39 words give a seed. HKDF-SHA-256 with the salt <code>writ/wallet/v1</code> derives the hash-based key from the label <code>slh-dsa-sha2-128s/0</code> and the classic one from <code>secp256k1/0</code>. An address is the RIPEMD-160 of the SHA-256 of the kind of key and the key, written in bech32m with the prefix <code>writ1</code>. A mistyped character is caught by the checksum.</p>
+<p>The wallet of this site keeps the words in your browser, encrypted if you set a password. They are never sent anywhere.</p>
+</section>
+
+<section id="proofs"><h2>Proofs</h2>
+<p>You do not have to believe the node that serves you. The pages here, the library and the command line all carry a light client, and it works like this:</p>
+<ol><li>It downloads the block headers, 116 bytes each. A day of them is about 334 KB.</li><li>For each one it redoes the proof-of-work test, the difficulty rule, the time rule and the link to the one before.</li><li>For a record it asks for a short path of hashes, from the record to the root in its block's header.</li><li>Every header also commits to <em>all</em> earlier blocks. A second short path ties the record's block to the newest header, however old it is.</li></ol>
+<p>If a path does not add up, the client throws the record away. A node can keep a record from you, but it cannot invent one, change one, or date one differently. To notice what a node holds back, ask a second one.</p>
+<p>A client that was away for more than a week does not read every header since. It checks the newest two days in full and has the node prove that they grew out of the chain it already knew.</p>
+<p>The rankings on the board are the node's count. The page of a record, and <code>tally()</code> in the library, prove every single attestation and add the weights up themselves.</p>
+</section>
+
+<section id="apps"><h2>The apps and their rules</h2>
+<p>An app on WRIT is a topic and a set of rules everybody can read. These four ship with the code, and each rule set is one small file under <code>lib/apps/</code>.</p>
+<table class="spec"><thead><tr><th>App</th><th>Topic</th><th>Rules</th></tr></thead><tbody>
+<tr><th><a class="link" href="/guestbook">Guestbook</a></th><td><code>guestbook</code></td><td>Each record is an entry. One that starts with <code>&gt;</code>, eight characters of an id and a space answers that entry. Weight is applause.</td></tr>
+<tr><th><a class="link" href="/calls">Price calls</a></th><td><code>calls/&lt;year&gt;-w&lt;week&gt;</code></td><td>A call is <code>BTC 48000</code> or <code>ETH 1450.50</code>. It counts when its block is stamped before Friday, 00:00 UTC. One call per address and coin, the last one in time. The price is the feed's first record stamped at the weekly close, Sunday 24:00 UTC, or within a day after it. The closest call wins, and the earlier one wins a tie.</td></tr>
+<tr><th><a class="link" href="/anchor">File proofs</a></th><td><code>files/…</code></td><td>For a file the hash is its SHA-256. For a folder, each file becomes the line <code>sha256 size path</code>, the lines are sorted by path, and the hash is the Merkle root over them.</td></tr>
+<tr><th><a class="link" href="/pages">Pages</a></th><td><code>page/&lt;name&gt;</code></td><td>The address of the oldest record owns the name. Its newest record is the page: the hash is the SHA-256 of the bytes, the text is the title.</td></tr>
+</tbody></table>
+<p>The price feed is a set of records too: <code>feed/btc-usd</code> and <code>feed/eth-usd</code>. A node that runs the clerk asks Coinbase, Kraken, Bitstamp and Gemini once an hour, takes the middle one, and writes it only if at least two of them agree within two percent. The answers it used are in the file behind the record's hash. Anyone can run a feed of their own, and an app says whose it follows.</p>
+</section>
+
+<section id="sdk"><h2>Library</h2>
+<p><code>lib/sdk.js</code> is one import. <code>connect()</code> checks that the node is on your network, follows the headers, and returns an object with everything below.</p>
+<pre>const writ = await connect({
+  node: '%NODE%',      // any node, or leave it out on a node's own pages
+  network: 'testnet',
+  onProgress: (p) => console.log(p.height, 'of', p.target),
+});</pre>
+<h3>Reading, proven</h3>
+<table class="spec"><tbody>
+<tr><th><code>read(topic, { count, before, by })</code></th><td>The newest records of a topic, each one proven. Pass <code>list.next</code> as <code>before</code> for the page after. <code>by</code> narrows it to one author.</td></tr>
+<tr><th><code>check(id)</code></th><td>One record, attestation, payment or block reward by its id, proven.</td></tr>
+<tr><th><code>tally(record)</code></th><td>A record with all its attestations, each one proven, and the weight added up here.</td></tr>
+<tr><th><code>file(hash)</code></th><td>The bytes behind a hash. Anything that does not match is thrown away.</td></tr>
+<tr><th><code>tip()</code></th><td>The newest block this client has checked.</td></tr>
+</tbody></table>
+<h3>Writing</h3>
+<table class="spec"><tbody>
+<tr><th><code>wallet(words, kind)</code></th><td>Something that can sign. <code>kind</code> is <code>'hash'</code>, the default, or <code>'curve'</code>.</td></tr>
+<tr><th><code>write(me, topic, text, { hash, epochs, expires })</code></th><td>Writes a record. It takes attestations for a year unless you say otherwise.</td></tr>
+<tr><th><code>attest(me, record, { weight, score, confidence })</code></th><td>Puts coins behind a record. <code>weight</code> is a text such as <code>'0.25'</code>.</td></tr>
+<tr><th><code>send(me, address, amount, { all })</code></th><td>Pays somebody.</td></tr>
+<tr><th><code>keep(bytes)</code></th><td>Hands the node a file that a record on the chain names.</td></tr>
+<tr><th><code>moveKey(me, publicKey)</code></th><td>Ties a classic address to a hash-based key.</td></tr>
+<tr><th><code>settled(id, { depth })</code></th><td>Waits until it is in a block this client has checked, and returns it proven.</td></tr>
+<tr><th><code>watch({ tip, tx })</code></th><td>Calls you for every new block and transaction. Returns a function that stops it.</td></tr>
+</tbody></table>
+<pre>import { connect, newWords, units, coins } from './lib/sdk.js';
+
+const writ = await connect({ node: '%NODE%' });
+const me = writ.wallet(newWords());
+
+await writ.ask('faucet', { address: me.address });
+const sent = await writ.write(me, 'ideas/today', 'A chain that remembers who said it first');
+const record = await writ.settled(sent.id);
+
+await writ.attest(me, record.id, { weight: '0.5' });
+const { weight } = await writ.tally(record.id);
+console.log(coins(weight), 'behind it');</pre>
+<p>Amounts are whole units in a <code>BigInt</code>, 100,000,000 to a coin. <code>units('1.25')</code> and <code>coins(125000000n)</code> convert between the two. <code>ask(route, body)</code> reaches every route of the API below.</p>
+<p>Keys can live elsewhere. Anything with <code>h20</code>, <code>address</code>, <code>scheme</code> and <code>sign(digest)</code> works in place of a wallet, which is how an extension, a worker or a device would join in.</p>
+</section>
+
+<section id="api"><h2>HTTP API</h2>
+<p>Every node answers under <code>/v1</code>, in JSON, for every origin. Amounts are texts of whole units, 100,000,000 to a coin. Errors come as <code>{ "error": "…" }</code> with a fitting status. A caller may send a burst of 600 and about 40 a second after that, and heavy routes count more than once.</p>
+<div class="panel" style="margin:0 0 28px"><div class="hd"><span>try it</span><b id="tms"></b></div><div class="bd"><form id="try" class="row" style="flex-wrap:nowrap;gap:10px"><label for="route" class="mono" style="margin:0;font-size:13px;text-transform:none;letter-spacing:0;white-space:nowrap">GET /v1/</label><input id="route" class="mono" value="tip" spellcheck="false" autocapitalize="none" autocomplete="off"><button class="btn main" type="submit">Ask</button></form><div class="filebox" id="answer" style="max-height:320px">Press Ask, or pick a route below.</div></div></div>
+<h3>The node and the chain</h3>
+<table class="spec api"><tbody>
+<tr><th><button type="button">health</button></th><td>Is it up and in step with its peers</td></tr>
+<tr><th><button type="button">node</button></th><td>Version, network, tip, peers, hash rate, and the address it mines to</td></tr>
+<tr><th><button type="button">pulse</button></th><td>Age of the newest block and the average time between the last ones</td></tr>
+<tr><th><button type="button">tip</button></th><td>The newest block: height, id, time, total work</td></tr>
+<tr><th><button type="button">stats</button></th><td>Difficulty, hash rate, coins issued, next halving, counts of everything</td></tr>
+<tr><th><button type="button">rules</button></th><td>All consensus numbers of this network</td></tr>
+<tr><th><button type="button">state</button></th><td>A fingerprint of the whole state, to compare two nodes</td></tr>
+<tr><th><button type="button">peers</button></th><td>The connected peers. <code>p2p</code> has the transport and the magic bytes</td></tr>
+<tr><th><button type="button">miners?count=10</button></th><td>Who found how many blocks. With <code>address=</code> it also gives that address its place</td></tr>
+<tr><th><button type="button">metrics</button></th><td>The same for Prometheus</td></tr>
+</tbody></table>
+<h3>Blocks, transactions, proofs</h3>
+<table class="spec api"><tbody>
+<tr><th><button type="button">blocks?count=5</button></th><td>The newest blocks. Continue with <code>before</code></td></tr>
+<tr><th><button type="button">block/0</button></th><td>One block by height or id. <code>/raw</code> gives its bytes</td></tr>
+<tr><th><button type="button">headers/0/3</button></th><td>Up to 2,000 headers from a height on. <code>?raw</code> gives 116 bytes each</td></tr>
+<tr><th><code>tx/:id</code></th><td>One transaction, mined or waiting. <code>/raw</code> gives its bytes</td></tr>
+<tr><th><code>proof/:id?at=</code></th><td>The paths that tie a transaction to the header at a height</td></tr>
+<tr><th><button type="button">peaks/1</button></th><td>The peaks of the history tree over the first blocks</td></tr>
+<tr><th><button type="button">path/0/1</button></th><td>The path from one block to the history root over a number of blocks</td></tr>
+<tr><th><button type="button">pool</button></th><td>What waits for the next block</td></tr>
+</tbody></table>
+<h3>Topics, records, attestations</h3>
+<table class="spec api"><tbody>
+<tr><th><button type="button">topics?sort=weight&amp;count=5</button></th><td>All topics, by <code>latest</code>, <code>weight</code>, <code>records</code> or <code>name</code>. <code>start</code> filters by how the name begins</td></tr>
+<tr><th><button type="button">topic?name=guestbook</button></th><td>One topic with the ranking of the running hour</td></tr>
+<tr><th><button type="button">topic/rank?name=guestbook&amp;epoch=0</button></th><td>The ranking of any past hour</td></tr>
+<tr><th><button type="button">topic/window?name=guestbook</button></th><td>This hour and the one before</td></tr>
+<tr><th><button type="button">topic/records?name=guestbook&amp;count=5</button></th><td>Its records, newest first. <code>by</code> narrows it to an author</td></tr>
+<tr><th><button type="button">topic/attestations?name=guestbook</button></th><td>The attestations in it</td></tr>
+<tr><th><button type="button">topic/events?name=guestbook&amp;from=0</button></th><td>Everything in order, oldest first, for software that follows a topic</td></tr>
+<tr><th><button type="button">topic/proofs?name=guestbook&amp;count=2</button></th><td>Records with their proofs, for light clients</td></tr>
+<tr><th><button type="button">records?count=5</button></th><td>Records of all topics. <code>by</code> and <code>start</code> narrow them</td></tr>
+<tr><th><code>record/:id</code></th><td>One record with its latest attestations. <code>/attestations</code> has all, <code>/proofs</code> has them with proofs</td></tr>
+<tr><th><code>hash/:sha256</code></th><td>The records that name this hash</td></tr>
+<tr><th><button type="button">top/now</button></th><td>The heaviest records across topics. <code>top/open</code> and <code>top/ever</code> as well</td></tr>
+<tr><th><button type="button">search/guest</button></th><td>Finds blocks, ids, addresses, topics and words</td></tr>
+</tbody></table>
+<h3>Addresses and sending</h3>
+<table class="spec api"><tbody>
+<tr><th><code>address/:address</code></th><td>Balance, what can be spent, what is maturing, and its key. <code>/history</code> lists its transactions</td></tr>
+<tr><th><code>coins/:address</code></th><td>Its unspent coins, for wallets</td></tr>
+<tr><th><code>key/:address</code></th><td>Whether it has moved to another key</td></tr>
+<tr><th><code>POST draft/pay</code></th><td><code>{ from, to, value }</code>. The node picks coins and returns a body and 32 bytes to sign. Also <code>draft/propose</code>, <code>draft/attest</code> and <code>draft/key</code></td></tr>
+<tr><th><code>POST submit</code></th><td>A finished transaction as bytes, as <code>{ tx }</code> in hex, or a draft with <code>{ body, scheme, key, signature }</code></td></tr>
+<tr><th><code>POST check</code></th><td>Says what a transaction does and whether it would be accepted, without sending it</td></tr>
+<tr><th><button type="button">faucet</button></th><td>Whether it is open. <code>POST faucet</code> with <code>{ address }</code> takes the coins</td></tr>
+</tbody></table>
+<h3>Any language can write</h3>
+<p>Ask for a draft, sign its <code>digest</code> with your own key, and send it back. Before you sign, hash the body yourself: the digest is fixed by it, so a node cannot slip you another transaction.</p>
+<pre>curl -s %NODE%/v1/draft/propose -H 'content-type: application/json' \
+  -d '{"from":"writ1…","topic":"reviews/espresso","text":"Short, dark, no sugar."}'</pre>
+<h3>Live</h3>
+<p><code>GET /v1/live</code> is a stream of server-sent events: <code>tip</code> for every block, <code>tx</code> for every new transaction.</p>
+<pre>const live = new EventSource('%NODE%/v1/live');
+live.addEventListener('tip', (e) => console.log(JSON.parse(e.data).height));</pre>
+</section>
+
+<section id="cli"><h2>Command line</h2>
+<p><code>node tools/writ.mjs</code> writes, reads, anchors and proves. It checks headers like the browser does and remembers them between runs. Point it at a node with <code>--node</code> or the variable <code>WRIT_NODE</code>.</p>
+<pre class="plain">writ new [--save]                      twelve new words and their address
+writ balance [address]
+writ send &lt;address&gt; &lt;amount|all&gt;
+writ write &lt;topic&gt; &lt;text&gt; [--hash H]
+writ attest &lt;record&gt; [--weight 0.25] [--score 1] [--confidence 100]
+writ read &lt;topic&gt;                      records, each one proven
+writ check &lt;id&gt;                        one thing, proven
+writ tally &lt;record&gt;                    all attestations, proven and added up
+writ anchor &lt;file|folder&gt;              puts a hash on the record, writes a receipt
+writ verify &lt;file|folder&gt; &lt;receipt&gt;    says whether anything has changed
+writ prove &lt;folder&gt; &lt;path in it&gt;       ties one file to the folder's hash
+writ publish &lt;name&gt; &lt;file&gt;             a page under a name
+writ page &lt;name&gt; [--out file]          fetches a page and checks it
+writ move-key                          ties your classic address to your hash-based key</pre>
+<p>Your words come from <code>--words-file</code>, the variable <code>WRIT_WORDS</code>, or <code>~/.writ/words</code>, where <code>new --save</code> puts them. <code>--wait</code> waits for the block.</p>
+</section>
+
+<section id="mining"><h2>Mining</h2>
+<p>The work is double SHA-256 over the 116-byte header. A block pays 12.5 tWRIT and every fee inside it. The reward can be spent 100 blocks later.</p>
+<p>The <a class="link" href="/mine">miner page</a> runs in a browser tab. The command line uses every core and needs no node of its own:</p>
+<pre>node tools/miner.mjs --node %NODE% --to writ1… --threads 4</pre>
+<p>Your own miner can speak to a node directly. <code>GET work?to=writ1…</code> answers a header in hex and its target bits. Put eight bytes at offset 108 until the double SHA-256, read as one big number, is at or below the target, and send them with <code>POST work</code> as <code>{ job, nonce }</code>. A pool that chooses the transactions itself takes <code>GET template</code> and sends the whole block to <code>POST block</code>.</p>
+<p>The difficulty is set anew for every block, from the last 45 of them, with the newer ones counting more. A jump in hash rate is absorbed within that window, about twenty minutes.</p>
+</section>
+
+<section id="node"><h2>Run a node</h2>
+<p>A node checks everything from block 0, talks to other nodes, serves this site and its API, and mines if you want it to. It needs Node.js 24 and nothing else.</p>
+<pre>%CLONE%
+npm start                                # a node that mines, on port 8390
+node node/index.js --peers %P2P%   # one that follows a peer</pre>
+<p>Or with Docker. Keep <code>/data</code> on a volume: it holds the blocks and the node's key.</p>
+<pre>docker build -t writ .
+docker run -p 8080:8080 -v writ-data:/data -e MINE=1 writ</pre>
+<table class="spec"><thead><tr><th>Variable</th><th>Flag</th><th>What it does</th></tr></thead><tbody>
+<tr><th><code>PORT</code></th><td><code>--port</code></td><td>One port for the site, the API and peers. 8390 unless set</td></tr>
+<tr><th><code>DATA_PATH</code></th><td><code>--data</code></td><td>Where blocks, files and the node's key are kept</td></tr>
+<tr><th><code>PEERS</code></th><td><code>--peers</code></td><td>Peers to start from, such as <code>wss://host/p2p</code>, separated by commas</td></tr>
+<tr><th><code>PUBLIC_P2P</code></th><td><code>--url</code></td><td>The address others can dial this node at</td></tr>
+<tr><th><code>MINE</code></th><td><code>--mine</code></td><td>Mine on this node</td></tr>
+<tr><th><code>MINE_TO</code></th><td><code>--to</code></td><td>The address that gets the rewards. The node's own one unless set</td></tr>
+<tr><th><code>MINE_THREADS</code>, <code>MINE_DUTY</code></th><td><code>--threads</code>, <code>--duty</code></td><td>How many cores, and what share of their time from 0.05 to 1</td></tr>
+<tr><th><code>NO_FAUCET</code></th><td><code>--no-faucet</code></td><td>Keeps what the node mines instead of giving some away</td></tr>
+<tr><th><code>CLERK</code></th><td><code>--clerk</code></td><td>Writes the hourly price records for BTC and ETH</td></tr>
+<tr><th><code>FILES_MB</code></th><td></td><td>Room for files that records name. 256 MB unless set</td></tr>
+</tbody></table>
+<p>Nodes talk over WebSockets at <code>/p2p</code>, on the same port as the site, so a node behind any web host can take part. They exchange headers first, which are cheap to check and carry the work, then fetch the blocks of the heaviest chain from all peers at once.</p>
+<p>An operator can leave out what they do not want to serve: ids, addresses or file hashes in a file called <code>hidden.txt</code> in the data folder, one a line. The chain itself is not changed by that, and other nodes decide for themselves.</p>
+</section>
+
+<section id="numbers"><h2>The numbers</h2>
+<table class="spec"><tbody>
+<tr><th>Network</th><td><code>writ-testnet-1</code>, a public testnet. Its coin is tWRIT</td></tr>
+<tr><th>Block time</th><td>30 seconds, with a new difficulty for every block</td></tr>
+<tr><th>Block reward</th><td>12.5 tWRIT, halving every 4,204,800 blocks, about four years</td></tr>
+<tr><th>Supply</th><td>105,119,987.04 coins at most, all of them mined</td></tr>
+<tr><th>Epoch</th><td>120 blocks, about one hour</td></tr>
+<tr><th>Block size</th><td>2 MiB and 2,000 transactions at most</td></tr>
+<tr><th>Transaction size</th><td>100,000 bytes at most</td></tr>
+<tr><th>Fees</th><td>record 0.25, attestation 0.05, payment 0.0001 or one unit a byte, whichever is more</td></tr>
+<tr><th>Time rule</th><td>later than the median of the eleven blocks before, and at most two minutes ahead of the clock</td></tr>
+</tbody></table>
+<p>The token $WRIT launches on Robinhood Chain and carries the project to mainnet. The testnet coin tWRIT is a coin for trying things out.</p>
+</section>
+
+    </div>
+  </div>
+</main>
+<script type="module" src="/docs.js"></script>
+</body></html>

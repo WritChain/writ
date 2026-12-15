@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en" data-x="{{x}}" data-github="{{github}}" data-ca="{{ca}}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mine · WRIT</title>
+<meta name="description" content="Mine WRIT in a browser tab or from the command line. Double SHA-256, 12.5 coins and all fees for every block you find.">
+<meta property="og:title" content="Mine WRIT in a browser tab"><meta property="og:description" content="Double SHA-256 in WebAssembly, four nonces at a time. 12.5 coins and all fees for every block."><meta property="og:image" content="{{url}}/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{{url}}/og.png">
+<meta name="theme-color" content="#030604"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<main id="main" class="app wrap">
+  <div class="pagehead"><div><h1>Mine in this tab</h1><p>Press start and your browser looks for the next block, with the same code the nodes run. Whoever finds it gets 12.5 coins and the fees of everything inside.</p></div><span class="light" id="light"></span></div>
+  <div class="rig">
+    <div class="panel"><div class="dial"><svg viewBox="0 0 330 330" fill="none" aria-hidden="true" id="dial"></svg><div class="mid"><b id="rate">0</b><span id="unit">hashes a second</span></div></div>
+      <div class="weigh"><div><span>found here</span><b id="found">0</b></div><div><span>earned here</span><b id="earned">0</b></div><div><span>one block, on average</span><b id="expect">–</b></div></div>
+      <div class="bd"><button class="btn main" type="button" id="start" style="width:100%;padding:17px;font-size:17px">Start mining</button><p class="err" id="err"></p></div></div>
+    <div>
+      <div class="panel"><div class="hd"><span>settings</span><b id="kernel"></b></div><div class="bd"><label for="threads">Threads <span class="count" id="tv"></span></label><input id="threads" type="range" min="1" max="4" value="2"><label for="duty">How hard they work <span class="count" id="dv"></span></label><input id="duty" type="range" min="10" max="100" step="5" value="80"><label for="to">The coins go to</label><input id="to" class="mono" placeholder="writ1…" spellcheck="false" autocapitalize="none" autocomplete="off"><label for="say">Your words in every block you find</label><input id="say" maxlength="40" placeholder="up to 40 plain characters" autocomplete="off"><p class="help">A block reward can be spent 100 blocks later, after about 50 minutes.</p></div></div>
+      <div class="panel"><div class="hd"><span>log</span></div><div class="logbox" id="log" role="log"><div>Ready when you are.</div></div></div>
+    </div>
+  </div>
+  <div class="grid2 gap">
+    <div class="panel"><div class="hd"><span>who found the blocks</span><b id="many"></b></div><div class="list" id="board"></div></div>
+    <div class="panel"><div class="hd"><span>from the command line</span></div><div class="bd"><p class="dim" style="line-height:1.6;margin-bottom:18px">A terminal runs all cores and keeps going when the tab is closed. It needs Node.js 24 and a copy of the code.</p><div id="cmd"></div><p class="help">A node of your own mines as well, and checks every block itself. <a class="link" href="/docs#node">How to run one</a></p></div></div>
+  </div>
+</main>
+<script type="module" src="/mine.js"></script>
+</body></html>

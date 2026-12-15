@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-x="{{x}}" data-github="{{github}}" data-ca="{{ca}}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>File proofs · WRIT</title>
+<meta name="description" content="Drop a file or a folder. See since when it is on the record, or anchor it now and prove later that nothing has changed.">
+<meta property="og:title" content="Prove a file was there"><meta property="og:description" content="Drop a file or a folder. Its hash goes on WRIT, the file stays with you, and later anyone can check that nothing has changed."><meta property="og:image" content="{{url}}/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{{url}}/og.png">
+<meta name="theme-color" content="#030604"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<main id="main" class="app wrap">
+  <div class="pagehead"><div><div class="crumb"><a href="/apps">Apps</a> / file proofs</div><h1>File proofs</h1><p>Drop a file or a whole folder. If the chain knows it, you see since when. If not, anchor it now and prove later that nothing has changed.</p></div><span class="light" id="light"></span></div>
+  <div class="side">
+    <div>
+      <div class="drop" id="drop" role="button" tabindex="0" aria-label="Choose a file"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2.8H6.5A1.7 1.7 0 0 0 4.8 4.5v15a1.7 1.7 0 0 0 1.7 1.7h11a1.7 1.7 0 0 0 1.7-1.7V8z"/><path d="M14 2.8V8h5.2"/><path d="m8.6 14.4 2.5 2.5 4.6-5"/></svg><strong id="droptext">Drop a file, a folder or a receipt</strong><span id="dropsub">It is hashed here and never leaves your device.</span><div class="row" style="justify-content:center;margin-top:22px"><button class="btn small" type="button" id="pick">Choose files</button><button class="btn small" type="button" id="pickdir">Choose a folder</button></div><input type="file" id="files" multiple hidden><input type="file" id="dir" webkitdirectory hidden></div>
+      <div id="out"></div>
+    </div>
+    <aside>
+      <div class="panel"><div class="hd"><span>how it holds</span></div><div class="bd" style="color:var(--fog);line-height:1.65;font-size:15px"><p>A record keeps the SHA-256 of your file, and the block around it keeps the date. Change one letter in the file, and the hash is another one.</p><p style="margin-top:12px">A folder gets one hash for everything in it, and the receipt lets you prove a single file without showing the others.</p><div class="pursel" id="purse"></div></div></div>
+      <div class="panel"><div class="hd"><span>for scripts and big folders</span></div><div class="bd" id="cmd"></div></div>
+      <div class="panel"><div class="hd"><span>anchored lately</span></div><div class="list" id="late"></div></div>
+    </aside>
+  </div>
+</main>
+<script type="module" src="/anchor.js"></script>
+</body></html>

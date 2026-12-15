@@ -1,0 +1,12 @@
+node_modules
+data
+data-*
+test
+docs
+brand
+_studio
+.git
+.github
+.env*
+*.md
+*.log

@@ -1,0 +1,29 @@
+{
+  "name": "writ-chain",
+  "version": "0.1.0",
+  "description": "WRIT: a proof-of-work layer 1 that keeps public records. Write a claim, back it with weight, prove it from any device.",
+  "type": "module",
+  "main": "lib/sdk.js",
+  "bin": { "writ": "tools/writ.mjs" },
+  "exports": { ".": "./lib/sdk.js", "./lib/*": "./lib/*", "./apps/*": "./lib/apps/*" },
+  "scripts": {
+    "start": "node node/index.js --mine",
+    "test": "node --test \"test/unit/*.test.js\"",
+    "test:e2e": "node --test --test-concurrency=1 \"test/e2e/*.test.js\"",
+    "test:all": "npm test && npm run test:e2e",
+    "vendor": "node tools/vendor.mjs",
+    "miner": "node tools/miner.mjs",
+    "configure": "node tools/configure.mjs"
+  },
+  "engines": { "node": ">=24" },
+  "license": "BSD-3-Clause",
+  "devDependencies": {
+    "@noble/curves": "2.4.0",
+    "@noble/hashes": "2.5.0",
+    "@noble/post-quantum": "0.7.1",
+    "@scure/bip39": "2.4.0",
+    "esbuild": "0.28.2",
+    "three": "0.187.0"
+  },
+  "keywords": ["proof-of-work", "layer-1", "records", "attestations", "post-quantum", "slh-dsa", "light-client", "utxo"]
+}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en" data-x="{{x}}" data-github="{{github}}" data-ca="{{ca}}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Board · WRIT</title>
+<meta name="description" content="What people are putting coins behind this hour. Write a record in any topic, or back one that deserves to be seen.">
+<meta property="og:title" content="The WRIT board"><meta property="og:description" content="Records ranked by the coins behind them, a new ranking every hour, checked in your browser."><meta property="og:image" content="{{url}}/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{{url}}/og.png">
+<meta name="theme-color" content="#030604"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<main id="main" class="app wrap">
+  <div class="pagehead"><div><div class="crumb" id="crumb"></div><h1 id="title">The board</h1><p id="lead">What people are putting coins behind. The ranking starts over every hour, and this page checks the blocks it comes from.</p></div><span class="light" id="light"></span></div>
+  <div class="side">
+    <div>
+      <div class="hourbar" id="hour"></div>
+      <div class="panel">
+        <div class="tabs"><div class="seg" role="tablist" id="tabs"></div><span class="dim" id="note"></span></div>
+        <div id="list"><div class="empty">Reading the chain…</div></div>
+      </div>
+      <div id="extra"></div>
+    </div>
+    <aside><div class="panel" id="write"></div><div class="panel" id="topicbox"></div></aside>
+  </div>
+</main>
+<script type="module" src="/board.js"></script>
+</body></html>

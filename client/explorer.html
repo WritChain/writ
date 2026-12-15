@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en" data-x="{{x}}" data-github="{{github}}" data-ca="{{ca}}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Explorer · WRIT</title>
+<meta name="description" content="Blocks, records, attestations and addresses on WRIT, with a button that checks each of them in your own browser.">
+<meta property="og:title" content="WRIT explorer"><meta property="og:description" content="Every block, record and address, and a button that checks it in your own browser."><meta property="og:image" content="{{url}}/og.png"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{{url}}/og.png">
+<meta name="theme-color" content="#030604"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/icon-180.png">
+<link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<main id="main" class="app wrap">
+  <div class="row apart" style="margin-bottom:30px"><form class="find" id="find" role="search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="text" placeholder="Block, id, address, topic or words" aria-label="Search the chain" autocomplete="off" spellcheck="false"><div class="hits" id="hits" hidden></div></form><span class="light" id="light"></span></div>
+  <div id="view"><div class="empty">Reading the chain…</div></div>
+</main>
+<script type="module" src="/explorer.js"></script>
+</body></html>

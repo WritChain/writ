@@ -1,0 +1,12 @@
+{
+  "name": "WRIT",
+  "ticker": "WRIT",
+  "domain": "writchain.org",
+  "x": "",
+  "github": "WritChain/writ",
+  "token": {
+    "address": "",
+    "chain": "Robinhood Chain",
+    "chainId": 4663
+  }
+}
