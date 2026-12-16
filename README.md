@@ -7,6 +7,7 @@
 <!-- links -->
 - Live testnet, explorer, wallet and apps: https://writchain.org
 - Documentation: https://writchain.org/docs · Whitepaper: https://writchain.org/whitepaper
+- X: [@WritChain](https://x.com/WritChain)
 - Token: $WRIT launches on Robinhood Chain (chain id 4663) and carries the project to mainnet.
 <!-- /links -->
 

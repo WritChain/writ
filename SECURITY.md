@@ -3,7 +3,7 @@
 ## Reporting a problem
 
 <!-- contact -->
-Report it privately at https://github.com/WritChain/writ/security/advisories/new. Please do not open a public issue for it.
+Report it privately at https://github.com/WritChain/writ/security/advisories/new, or write to [@WritChain](https://x.com/WritChain) on X and ask for a private channel. Please do not open a public issue for it.
 <!-- /contact -->
 
 A good report names the file and line, what an attacker needs, and what they get. A failing test in the style of `test/unit` is the fastest way to a fix.
