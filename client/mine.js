@@ -11,9 +11,9 @@ for (const e of [threads, duty, words, to]) e.addEventListener('input', () => { 
 const tell = (html, hi) => { const t = make(h`<div>${new Date().toLocaleTimeString('en-GB')} ${hi ? h`<b>${html}</b>` : html}</div>`); log.append(t); while (log.children.length > 200) log.firstChild.remove(); log.scrollTop = log.scrollHeight; };
 
 // ---------- the dial: 72 ticks that light up with speed ----------
-const TICKS = 72; put($('#dial'), raw(`<circle cx="165" cy="165" r="112" stroke="rgba(214,255,224,.08)"/>${Array.from({ length: TICKS }, (_, i) => `<path class="tk" d="M165 ${i % 6 ? 22 : 14}V36" stroke="#25472f" stroke-width="3" stroke-linecap="round" transform="rotate(${(360 / TICKS) * i} 165 165)"/>`).join('')}`));
-const ticks = $$('.tk'), glow = ticks.map((_, i) => `rgb(${Math.round((204 * i) / TICKS)} ${Math.round(200 + (55 * i) / TICKS)} 5)`); let turn = 0;          // from green to neon
-function dial(rate) { const part = rate > 0 ? Math.min(1, Math.max(0.04, Math.log10(rate / 1e4) / Math.log10(1e8 / 1e4))) : 0, lit = Math.round(part * TICKS); turn = (turn + 1) % TICKS; ticks.forEach((t, i) => { t.setAttribute('stroke', i < lit ? glow[i] : '#25472f'); t.setAttribute('opacity', i < lit && live && i === turn % Math.max(1, lit) ? '.35' : '1'); }); }
+const TICKS = 72; put($('#dial'), raw(`<circle cx="165" cy="165" r="112" stroke="rgba(223,249,241,.08)"/>${Array.from({ length: TICKS }, (_, i) => `<path class="tk" d="M165 ${i % 6 ? 22 : 14}V36" stroke="#23473e" stroke-width="3" stroke-linecap="round" transform="rotate(${(360 / TICKS) * i} 165 165)"/>`).join('')}`));
+const ticks = $$('.tk'), glow = ticks.map((_, i) => `rgb(${Math.round((204 * i) / TICKS)} ${Math.round(200 + (55 * i) / TICKS)} 5)`); let turn = 0;          // from teal to mint
+function dial(rate) { const part = rate > 0 ? Math.min(1, Math.max(0.04, Math.log10(rate / 1e4) / Math.log10(1e8 / 1e4))) : 0, lit = Math.round(part * TICKS); turn = (turn + 1) % TICKS; ticks.forEach((t, i) => { t.setAttribute('stroke', i < lit ? glow[i] : '#23473e'); t.setAttribute('opacity', i < lit && live && i === turn % Math.max(1, lit) ? '.35' : '1'); }); }
 const speed = (v) => { const u = v >= 1e9 ? [v / 1e9, 'billion hashes a second'] : v >= 1e6 ? [v / 1e6, 'million hashes a second'] : v >= 1e3 ? [v / 1e3, 'thousand hashes a second'] : [v, 'hashes a second']; $('#rate').textContent = u[0] >= 100 ? Math.round(u[0]) : u[0] >= 10 ? u[0].toFixed(1) : v >= 1e3 ? u[0].toFixed(2) : Math.round(u[0]); $('#unit').textContent = u[1]; };
 
 // ---------- the work ----------

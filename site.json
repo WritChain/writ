@@ -6,7 +6,7 @@
   "github": "WritChain/writ",
   "token": {
     "address": "",
-    "chain": "Robinhood Chain",
-    "chainId": 4663
+    "chain": "Elysium",
+    "chainId": 99901
   }
 }

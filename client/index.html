@@ -5,7 +5,7 @@
 <title>WRIT · the chain for things worth writing down</title>
 <meta name="description" content="WRIT is a proof-of-work chain for records. Anyone can write one, anyone can back it with coins, and your own browser checks it.">
 <meta property="og:title" content="WRIT · the chain for things worth writing down"><meta property="og:description" content="A proof-of-work chain for records. Signed by their author, dated by a block, ranked by the coins behind them, checked in your browser."><meta property="og:image" content="{{url}}/og.png"><meta property="og:url" content="{{url}}/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{{url}}/og.png">
-<meta name="theme-color" content="#030604"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/icon-180.png">
+<meta name="theme-color" content="#030c0a"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="preload" href="/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin><link rel="modulepreload" href="/vendor/three.js"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/home.css">
 </head>
 <body class="has-ann">
@@ -60,9 +60,9 @@
   <h2 class="big">Who keeps it honest</h2>
   <p class="sub">Nobody signs blocks here and nobody can be asked to. Work decides the order, and every copy of the chain checks every block for itself.</p>
   <div class="tiles" aria-hidden="true">
-    <div class="tile a"><svg width="74" height="74" viewBox="0 0 24 24" fill="none" stroke="#05130a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20 14.5 9.5M12 4c4.5-.6 8 2.8 8 8-1.8-3.2-4.3-5.3-8-8Zm0 0 2 2m6 6-2-2"/></svg></div>
+    <div class="tile a"><svg width="74" height="74" viewBox="0 0 24 24" fill="none" stroke="#00140f" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20 14.5 9.5M12 4c4.5-.6 8 2.8 8 8-1.8-3.2-4.3-5.3-8-8Zm0 0 2 2m6 6-2-2"/></svg></div>
     <div class="tile b" id="t2"></div>
-    <div class="tile c"><svg width="74" height="74" viewBox="0 0 24 24" fill="none" stroke="#05130a" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 8.5h18M8.5 14l2.2 2.2L15.5 11.5"/></svg></div>
+    <div class="tile c"><svg width="74" height="74" viewBox="0 0 24 24" fill="none" stroke="#00140f" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M3 8.5h18M8.5 14l2.2 2.2L15.5 11.5"/></svg></div>
   </div>
   <div class="trio">
     <div class="rv"><h4>Miner</h4><p>Double SHA-256, four nonces at a time, in a browser tab or from the command line. The reward goes straight to your address.</p></div>
@@ -116,7 +116,7 @@
   <div class="road">
     <div class="rv on"><div class="ph"><span>step 1</span><b>live</b></div><p><strong>Testnet</strong>Records, attestations, hourly ranks, hash-based signatures, light client, wallet, explorer.</p></div>
     <div class="rv on"><div class="ph"><span>step 2</span><b>live</b></div><p><strong>Open mining</strong>Browser and command-line miners. Anyone can run a node and join over plain WebSockets.</p></div>
-    <div class="rv" id="roadtoken"><div class="ph"><span>step 3</span><b>next</b></div><p><strong>$WRIT</strong>The token launches on Robinhood Chain and carries the project to mainnet.</p></div>
+    <div class="rv" id="roadtoken"><div class="ph"><span>step 3</span><b>next</b></div><p><strong>$WRIT</strong>The token launches on Elysium and carries the project to mainnet.</p></div>
     <div class="rv"><div class="ph"><span>step 4</span><b>after that</b></div><p><strong>Review</strong>Outside eyes on the rules, the signatures and the peer protocol before they hold real value.</p></div>
     <div class="rv"><div class="ph"><span>step 5</span><b>then</b></div><p><strong>Mainnet</strong>A new genesis with the same rules, stamped with a Bitcoin block like the testnet's.</p></div>
   </div>
@@ -131,7 +131,7 @@
     <details><summary>Can a record be deleted?</summary><p>Not from the chain. Whoever runs a node can stop showing a record on their own site, and every other node still has it. So write only what you are happy to see in ten years, and for anything private put down the hash and keep the text.</p></details>
     <details><summary>How do I know this site is not making it up?</summary><p>Because your browser checks. It downloads the block headers, redoes the proof-of-work test on each one, and asks for a short path from the record to a header it has judged. If one byte is off, the page says so. The line at the top of every app page shows how many headers it went through.</p></details>
     <details><summary>Where are my keys?</summary><p>In your browser, made from twelve words you write down. Signing happens there too, and the node only ever sees finished transactions. The words are the one way to get a wallet back, so keep them.</p></details>
-    <details><summary>What is the difference between tWRIT and $WRIT?</summary><p>tWRIT is the coin of the testnet. You get it from the faucet or by mining, and it pays for records there. $WRIT is the token on Robinhood Chain that carries the project to mainnet.</p></details>
+    <details><summary>What is the difference between tWRIT and $WRIT?</summary><p>tWRIT is the coin of the testnet. You get it from the faucet or by mining, and it pays for records there. $WRIT is the token on Elysium that carries the project to mainnet.</p></details>
     <details><summary>Is this the first chain of its kind?</summary><p>No, and it says so. The idea of a small proof-of-work chain for proposals and attestations ranked by fee comes from Compute Substrate. WRIT is its own network with its own code, written from scratch, and the two projects are not connected. The differences are listed in the <a class="link" href="/whitepaper#origin">whitepaper</a>.</p></details>
   </div>
   <div class="last"><h2 class="big">Put it in WRIT.</h2><div class="row"><a class="b l" href="/board">Write a record</a><a class="b" href="/whitepaper">Read the whitepaper</a></div><div class="row tokenrow" id="token"></div></div>

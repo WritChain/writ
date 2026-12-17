@@ -34,7 +34,7 @@ async function open() {
 // ---------- taking a name ----------
 const DRAFT = (who) => `<!doctype html>
 <title>${who}</title>
-<body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#04140a;color:#eafff0;font-family:system-ui">
+<body style="margin:0;min-height:100vh;display:grid;place-items:center;background:#001410;color:#e7fff8;font-family:system-ui">
 <div style="text-align:center">
   <h1 style="font-size:64px;margin:0">${who}</h1>
   <p>This page lives on a record. Edit me.</p>

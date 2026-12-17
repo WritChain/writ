@@ -2,19 +2,19 @@
 // The landing page and the brand graphics draw it with the same code.
 import * as THREE from '/vendor/three.js';
 
-// What the metal reflects: a dark studio with bright strips. The first tick sees white light, the second green.
-const LIGHT = { white: [0x3d4a42, 0xdfe9e3, 0xffffff, 0xb9ffc4, 0xeaf4ee, 0x5d6b62], green: [0x0a6b18, 0x00c805, 0xffffff, 0xccff00, 0x00e00a, 0x0b8f20] };
-export function studio(renderer, { tone = 'green', back = 0x020403, light = 1 } = {}) {
+// What the metal reflects: a dark studio with bright strips. The first tick sees white light, the second mint.
+const LIGHT = { white: [0x364c46, 0xdaeae6, 0xffffff, 0xc2f8ea, 0xe5f5f1, 0x556d67], green: [0x146657, 0x50e3c2, 0xffffff, 0x97fce4, 0x00d7b7, 0x1a8975] };
+export function studio(renderer, { tone = 'green', back = 0x010403, light = 1 } = {}) {
   const s = new THREE.Scene(), [low, main, white, neon, strong, deep] = LIGHT[tone]; s.background = new THREE.Color(back);
   const panel = (color, power, w, h, at) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(power * light), side: THREE.DoubleSide })); m.position.set(...at); m.lookAt(0, 0, 0); s.add(m); };
   const strip = (deg, color, power, w, h = 14, y = 0, d = 10) => { const a = (deg * Math.PI) / 180; panel(color, power, w, h, [Math.sin(a) * d, y, Math.cos(a) * d]); };
-  panel(white, 9, 9, 2.6, [0, 9, 3]); panel(0xbfffd0, 3.2, 12, 1.4, [0, -9, 3]);                                       // above and below
+  panel(white, 9, 9, 2.6, [0, 9, 3]); panel(0xcbf8ec, 3.2, 12, 1.4, [0, -9, 3]);                                       // above and below
   strip(-14, low, 1.1, 2.2); strip(-34, main, 2.2, 1.5); strip(-50, white, 3.2, 0.9); strip(-66, neon, 2.2, 2.2); strip(-88, strong, 6, 2.4, 12, 1); strip(-112, white, 4, 0.8); strip(-132, deep, 2, 3);      // the side the faces look at
   strip(22, low, 0.9, 2.6); strip(58, white, 2.4, 0.8); strip(100, neon, 6, 2, 9, -2); strip(146, white, 5, 1.1, 7, 4); strip(180, main, 2.2, 8, 3, 3);
   const gen = new THREE.PMREMGenerator(renderer), t = gen.fromScene(s, 0.025).texture; gen.dispose(); return t;
 }
-export const steel = (envMap = null) => new THREE.MeshPhysicalMaterial({ color: 0xd9e4dd, metalness: 1, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.04, envMap, envMapIntensity: 0.95 });
-export const green = (envMap = null) => new THREE.MeshPhysicalMaterial({ color: 0x10d41a, metalness: 1, roughness: 0.13, clearcoat: 1, clearcoatRoughness: 0.04, envMap, envMapIntensity: 1.7 });
+export const steel = (envMap = null) => new THREE.MeshPhysicalMaterial({ color: 0xd4e6e0, metalness: 1, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.04, envMap, envMapIntensity: 0.95 });
+export const green = (envMap = null) => new THREE.MeshPhysicalMaterial({ color: 0x12cbae, metalness: 1, roughness: 0.13, clearcoat: 1, clearcoatRoughness: 0.04, envMap, envMapIntensity: 1.7 });
 
 // A tick as one solid piece: the outline of a bent bar with round ends, pulled into depth, with a deep soft edge.
 export function tick({ short = 1.75, long = 3.75, r = 0.16, left = 124, right = 61, depth = 0.5, edge = 0.35, fine = 18 } = {}) {

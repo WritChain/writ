@@ -31,7 +31,7 @@ Every setting is an environment variable, and most have a flag. A flag wins over
 | `SITE_DOMAIN` | | `site.json` | The domain the site names in its previews |
 | `X_HANDLE` | | `site.json` | The X account the site links to |
 | `GITHUB_REPO` | | `site.json` | The repository the site links to, as `owner/name` |
-| `TOKEN_CA` | | `site.json` | The address of $WRIT on Robinhood Chain. Until it is set the site says "launching" |
+| `TOKEN_CA` | | `site.json` | The address of $WRIT on Elysium. Until it is set the site says "launching" |
 
 `node tools/configure.mjs` writes the last four into `site.json`, the README and the rest in one go.
 

@@ -2,9 +2,9 @@
 import { $, $$, h, raw, put, api, keep, cfg, MARK, BADGE, token, n, coin, ago, short, plural } from '/common.js';
 
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-put($('#hb'), BADGE(124)); put($('#rb'), BADGE(262, 'ON THE RECORD · ON THE RECORD · ON THE RECORD · ')); put($('#t2'), MARK(78, '#05130a')); put($('#token'), token());
+put($('#hb'), BADGE(124)); put($('#rb'), BADGE(262, 'ON THE RECORD · ON THE RECORD · ON THE RECORD · ')); put($('#t2'), MARK(78, '#00140f')); put($('#token'), token());
 for (const e of $$('[data-ico]')) put(e, MARK(64));
-if (cfg.ca) { $('#roadtoken').classList.add('on'); $('#roadtoken .ph b').textContent = 'live'; $('#roadtoken p').lastChild.textContent = 'The token is live on Robinhood Chain and carries the project to mainnet.'; }
+if (cfg.ca) { $('#roadtoken').classList.add('on'); $('#roadtoken .ph b').textContent = 'live'; $('#roadtoken p').lastChild.textContent = 'The token is live on Elysium and carries the project to mainnet.'; }
 
 // ---------- words that light up, things that slide in, the ring in the corner ----------
 const words = $$('[data-words]');
@@ -24,10 +24,10 @@ addEventListener('scroll', scrolled, { passive: true }); addEventListener('resiz
 
 // ---------- drawings ----------
 function fan(svg, count) {
-  const id = svg.id + 'g'; let s = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6ffe0" stop-opacity="0"/><stop offset=".5" stop-color="#7dffa0" stop-opacity=".35"/><stop offset="1" stop-color="#ccff00" stop-opacity=".95"/></linearGradient></defs>`;
+  const id = svg.id + 'g'; let s = `<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dff9f1" stop-opacity="0"/><stop offset=".5" stop-color="#96f4de" stop-opacity=".35"/><stop offset="1" stop-color="#97fce4" stop-opacity=".95"/></linearGradient></defs>`;
   for (let i = 0; i < count; i++) {
     const f = i / (count - 1) - 0.5, d = `M${(500 + f * 1150).toFixed(1)} -10 C${(500 + f * 760).toFixed(1)} 330 ${(500 + f * 60).toFixed(1)} 300 ${(500 + f * 26).toFixed(1)} 610`;
-    s += `<path d="${d}" stroke="url(#${id})" opacity=".45"/><path class="p" d="${d}" stroke="#eaffd0" style="animation-delay:${(-Math.random() * 5.5).toFixed(2)}s;animation-duration:${(4 + Math.random() * 4).toFixed(2)}s"/>`;
+    s += `<path d="${d}" stroke="url(#${id})" opacity=".45"/><path class="p" d="${d}" stroke="#dcfff5" style="animation-delay:${(-Math.random() * 5.5).toFixed(2)}s;animation-duration:${(4 + Math.random() * 4).toFixed(2)}s"/>`;
   }
   put(svg, raw(s));
 }
@@ -87,8 +87,8 @@ async function supply() {
   const { TESTNET: P, emittedAt, rewardAt, maxSupply } = await import('/lib/params.js'), YEAR = (365.25 * 86_400) / P.blockTime, years = 24, small = innerWidth < 760, W = small ? 400 : 720, H = small ? 300 : 360, L = 46, R = 12, T = 16, B = 34, top = 110e6;
   const X = (y) => L + (y / years) * (W - L - R), Y = (c) => T + (1 - c / top) * (H - T - B), at = (y) => Number(emittedAt(P, Math.round(y * YEAR)) / 1_000_000n) / 100, max = Number(maxSupply(P) / 1_000_000n) / 100;
   const line = Array.from({ length: years * 12 + 1 }, (_, i) => `${i ? 'L' : 'M'}${X(i / 12).toFixed(1)} ${Y(at(i / 12)).toFixed(1)}`).join('');
-  const grid = [0, 25e6, 50e6, 75e6, 100e6].map((c) => `<path d="M${L} ${Y(c)}H${W - R}" stroke="rgba(214,255,224,${c ? 0.07 : 0.2})"/><text x="${L - 10}" y="${Y(c) + 4}" text-anchor="end">${c / 1e6}${c ? 'M' : ''}</text>`).join(''), ticks = [0, 4, 8, 12, 16, 20, 24].map((y) => `<text x="${X(y)}" y="${H - 8}" text-anchor="middle">${y}</text>`).join('');
-  put($('#plot'), raw(`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Coins in existence over 24 years. The curve rises fast, flattens at each halving and approaches 105.12 million."><defs><linearGradient id="pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00c805" stop-opacity=".34"/><stop offset="1" stop-color="#00c805" stop-opacity="0"/></linearGradient></defs><g font-family="Outfit" font-size="12.5" fill="#93ab9a">${grid}${ticks}<text x="${L + 8}" y="${Y(max) + 18}" fill="#e6f7ea">limit 105.12M</text></g><path d="M${L} ${Y(max)}H${W - R}" stroke="#93ab9a" stroke-dasharray="2 5"/><path d="${line}L${X(years)} ${Y(0)}L${X(0)} ${Y(0)}Z" fill="url(#pf)"/><path d="${line}" fill="none" stroke="#ccff00" stroke-width="2" stroke-linejoin="round"/><g id="cross" opacity="0"><path id="cv" stroke="rgba(214,255,224,.35)"/><circle id="cp" r="5" fill="#ccff00" stroke="#070d09" stroke-width="2"/></g></svg><div class="tip"></div>`));
+  const grid = [0, 25e6, 50e6, 75e6, 100e6].map((c) => `<path d="M${L} ${Y(c)}H${W - R}" stroke="rgba(223,249,241,${c ? 0.07 : 0.2})"/><text x="${L - 10}" y="${Y(c) + 4}" text-anchor="end">${c / 1e6}${c ? 'M' : ''}</text>`).join(''), ticks = [0, 4, 8, 12, 16, 20, 24].map((y) => `<text x="${X(y)}" y="${H - 8}" text-anchor="middle">${y}</text>`).join('');
+  put($('#plot'), raw(`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Coins in existence over 24 years. The curve rises fast, flattens at each halving and approaches 105.12 million."><defs><linearGradient id="pf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#50e3c2" stop-opacity=".34"/><stop offset="1" stop-color="#50e3c2" stop-opacity="0"/></linearGradient></defs><g font-family="Outfit" font-size="12.5" fill="#7fa89c">${grid}${ticks}<text x="${L + 8}" y="${Y(max) + 18}" fill="#dff9f1">limit 105.12M</text></g><path d="M${L} ${Y(max)}H${W - R}" stroke="#7fa89c" stroke-dasharray="2 5"/><path d="${line}L${X(years)} ${Y(0)}L${X(0)} ${Y(0)}Z" fill="url(#pf)"/><path d="${line}" fill="none" stroke="#97fce4" stroke-width="2" stroke-linejoin="round"/><g id="cross" opacity="0"><path id="cv" stroke="rgba(223,249,241,.35)"/><circle id="cp" r="5" fill="#97fce4" stroke="#071613" stroke-width="2"/></g></svg><div class="tip"></div>`));
   const svg = $('#plot svg'), tip = $('#plot .tip'), cross = $('#cross');
   const move = (e) => {
     const b = svg.getBoundingClientRect(), y = Math.max(0, Math.min(years, (((e.clientX - b.left) / b.width) * W - L) / (W - L - R) * years)), m = Math.round(y * 12) / 12, c = at(m), x = X(m);
@@ -112,10 +112,10 @@ async function scene() {
   // The lower scene is built when the reader gets near it: the mark on a pedestal, with rings around it.
   let B = null, mB, rings;
   function lower() {
-    B = stage($('#gl2'), 30); B.cam.position.set(0, 1.2, 15); B.cam.lookAt(0, 0.2, 0); B.r.toneMappingExposure = 1.05; const dark = studio(B.r), white = studio(B.r, { tone: 'white' }); B.scene.environment = studio(B.r, { tone: 'white', back: 0xa9cfae });
-    mB = mark({ first: steel(white), second: green(dark) }); mB.scale.setScalar(0.6); B.scene.add(mB); const ped = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.1, 9, 96), new THREE.MeshStandardMaterial({ color: 0xe9fbe6, roughness: 0.55, metalness: 0.05, envMapIntensity: 0.35 })); ped.position.y = -4.4; B.scene.add(ped);
-    B.scene.add(new THREE.HemisphereLight(0xffffff, 0x9fd6a6, 1.5)); const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(-4, 6, 6); B.scene.add(sun);
-    const metal = green(dark); metal.color.set(0x1a2a1d); metal.envMapIntensity = 2.2; rings = [3.1, 3.9, 4.7].map((rad) => { const t = new THREE.Mesh(new THREE.TorusGeometry(rad, 0.05, 20, 260), metal); t.position.y = 1.7; B.scene.add(t); return t; });
+    B = stage($('#gl2'), 30); B.cam.position.set(0, 1.2, 15); B.cam.lookAt(0, 0.2, 0); B.r.toneMappingExposure = 1.05; const dark = studio(B.r), white = studio(B.r, { tone: 'white' }); B.scene.environment = studio(B.r, { tone: 'white', back: 0x87d5c2 });
+    mB = mark({ first: steel(white), second: green(dark) }); mB.scale.setScalar(0.6); B.scene.add(mB); const ped = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.1, 9, 96), new THREE.MeshStandardMaterial({ color: 0xd7fff4, roughness: 0.55, metalness: 0.05, envMapIntensity: 0.35 })); ped.position.y = -4.4; B.scene.add(ped);
+    B.scene.add(new THREE.HemisphereLight(0xffffff, 0xa5d1c5, 1.5)); const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(-4, 6, 6); B.scene.add(sun);
+    const metal = green(dark); metal.color.set(0x072c25); metal.envMapIntensity = 2.2; rings = [3.1, 3.9, 4.7].map((rad) => { const t = new THREE.Mesh(new THREE.TorusGeometry(rad, 0.05, 20, 260), metal); t.position.y = 1.7; B.scene.add(t); return t; });
   }
   const near = new IntersectionObserver((e) => { if (e[0].isIntersecting && !B) { lower(); near.disconnect(); } }, { rootMargin: '900px' }); near.observe($('#gl2'));
   const t0 = performance.now();
