@@ -115,7 +115,7 @@ async function scene() {
     B = stage($('#gl2'), 30); B.cam.position.set(0, 1.2, 15); B.cam.lookAt(0, 0.2, 0); B.r.toneMappingExposure = 1.05; const dark = studio(B.r), white = studio(B.r, { tone: 'white' }); B.scene.environment = studio(B.r, { tone: 'white', back: 0x87d5c2 });
     mB = mark({ first: steel(white), second: green(dark) }); mB.scale.setScalar(0.6); B.scene.add(mB); const ped = new THREE.Mesh(new THREE.CylinderGeometry(2.1, 2.1, 9, 96), new THREE.MeshStandardMaterial({ color: 0xd7fff4, roughness: 0.55, metalness: 0.05, envMapIntensity: 0.35 })); ped.position.y = -4.4; B.scene.add(ped);
     B.scene.add(new THREE.HemisphereLight(0xffffff, 0xa5d1c5, 1.5)); const sun = new THREE.DirectionalLight(0xffffff, 1.4); sun.position.set(-4, 6, 6); B.scene.add(sun);
-    const metal = green(dark); metal.color.set(0x072c25); metal.envMapIntensity = 2.2; rings = [3.1, 3.9, 4.7].map((rad) => { const t = new THREE.Mesh(new THREE.TorusGeometry(rad, 0.05, 20, 260), metal); t.position.y = 1.7; B.scene.add(t); return t; });
+    const metal = green(dark); metal.color.set(0x052c28); metal.envMapIntensity = 2.2; rings = [3.1, 3.9, 4.7].map((rad) => { const t = new THREE.Mesh(new THREE.TorusGeometry(rad, 0.05, 20, 260), metal); t.position.y = 1.7; B.scene.add(t); return t; });
   }
   const near = new IntersectionObserver((e) => { if (e[0].isIntersecting && !B) { lower(); near.disconnect(); } }, { rootMargin: '900px' }); near.observe($('#gl2'));
   const t0 = performance.now();

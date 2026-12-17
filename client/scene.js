@@ -3,7 +3,8 @@
 import * as THREE from '/vendor/three.js';
 
 // What the metal reflects: a dark studio with bright strips. The first tick sees white light, the second mint.
-const LIGHT = { white: [0x364c46, 0xdaeae6, 0xffffff, 0xc2f8ea, 0xe5f5f1, 0x556d67], green: [0x146657, 0x50e3c2, 0xffffff, 0x97fce4, 0x00d7b7, 0x1a8975] };
+// The mint of the metal and its strips sits 7 degrees bluer than the page's: a metal multiplies its colour by what it reflects, and that leans teal toward green.
+const LIGHT = { white: [0x364c46, 0xdaeae6, 0xffffff, 0xc2f8ea, 0xe5f5f1, 0x556d67], green: [0x0a665d, 0x43e3cd, 0xffffff, 0x92fced, 0x13d5c3, 0x09897d] };
 export function studio(renderer, { tone = 'green', back = 0x010403, light = 1 } = {}) {
   const s = new THREE.Scene(), [low, main, white, neon, strong, deep] = LIGHT[tone]; s.background = new THREE.Color(back);
   const panel = (color, power, w, h, at) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(power * light), side: THREE.DoubleSide })); m.position.set(...at); m.lookAt(0, 0, 0); s.add(m); };
@@ -14,7 +15,7 @@ export function studio(renderer, { tone = 'green', back = 0x010403, light = 1 } 
   const gen = new THREE.PMREMGenerator(renderer), t = gen.fromScene(s, 0.025).texture; gen.dispose(); return t;
 }
 export const steel = (envMap = null) => new THREE.MeshPhysicalMaterial({ color: 0xd4e6e0, metalness: 1, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.04, envMap, envMapIntensity: 0.95 });
-export const green = (envMap = null) => new THREE.MeshPhysicalMaterial({ color: 0x12cbae, metalness: 1, roughness: 0.13, clearcoat: 1, clearcoatRoughness: 0.04, envMap, envMapIntensity: 1.7 });
+export const green = (envMap = null) => new THREE.MeshPhysicalMaterial({ color: 0x0dcab9, metalness: 1, roughness: 0.13, clearcoat: 1, clearcoatRoughness: 0.04, envMap, envMapIntensity: 1.7 });
 
 // A tick as one solid piece: the outline of a bent bar with round ends, pulled into depth, with a deep soft edge.
 export function tick({ short = 1.75, long = 3.75, r = 0.16, left = 124, right = 61, depth = 0.5, edge = 0.35, fine = 18 } = {}) {
