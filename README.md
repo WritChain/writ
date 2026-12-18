@@ -7,7 +7,7 @@
 <!-- links -->
 - Live testnet, explorer, wallet and apps: https://writchain.org
 - Documentation: https://writchain.org/docs · Whitepaper: https://writchain.org/whitepaper
-- X: [@WritChain](https://x.com/WritChain)
+- X: [@WritL1](https://x.com/WritL1)
 - Token: $WRIT launches on Elysium (chain id 99901) and carries the project to mainnet.
 <!-- /links -->
 

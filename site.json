@@ -2,7 +2,7 @@
   "name": "WRIT",
   "ticker": "WRIT",
   "domain": "writchain.org",
-  "x": "WritChain",
+  "x": "WritL1",
   "github": "WritChain/writ",
   "token": {
     "address": "",
