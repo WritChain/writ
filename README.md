@@ -8,7 +8,7 @@
 - Live testnet, explorer, wallet and apps: https://writchain.org
 - Documentation: https://writchain.org/docs · Whitepaper: https://writchain.org/whitepaper
 - X: [@WritL1](https://x.com/WritL1)
-- Token: $WRIT launches on Elysium (chain id 99901) and carries the project to mainnet.
+- Token: $WRIT launches on Ink (chain id 57073) and carries the project to mainnet.
 <!-- /links -->
 
 The network described here, `writ-testnet-1`, is a public testnet. Its coin is tWRIT.
